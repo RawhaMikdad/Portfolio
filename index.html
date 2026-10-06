@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohammed Rawha Mikdad | Portfolio</title>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-dark: #0a0d14;
+      --card-bg: rgba(18, 24, 38, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent-cyan: #00f2fe;
+      --accent-green: #10b981;
+      --accent-purple: #8b5cf6;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --glass-glow: rgba(0, 242, 254, 0.15);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient background gradient spots */
+    .ambient-glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      filter: blur(140px);
+      z-index: -1;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+    .glow-1 { top: -100px; left: -100px; background: var(--accent-cyan); }
+    .glow-2 { bottom: -100px; right: -100px; background: var(--accent-green); }
+
+    /* Interactive Navigation Bar */
+    nav {
+      position: sticky;
+      top: 1.5rem;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      margin: 0 1.5rem;
+    }
+
+    .nav-container {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 100px;
+      padding: 0.5rem 1rem;
+      display: flex;
+      gap: 0.5rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.65rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-main);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
+      color: #050b14;
+      box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+    }
+
+    /* Page View Container System */
+    .page-section {
+      display: none;
+      max-width: 1100px;
+      margin: 2.5rem auto 5rem;
+      padding: 0 1.5rem;
+      animation: fadeIn 0.45s ease forwards;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 4rem;
+    }
+
+    .profile-card {
+      position: relative;
+      text-align: center;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 270px;
+      height: 270px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .avatar-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
+      z-index: -1;
+      filter: blur(8px);
+      animation: pulse 4s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.98); opacity: 0.6; }
+      100% { transform: scale(1.02); opacity: 1; }
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      background-color: #1e293b;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 50px;
+      color: var(--accent-green);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .status-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 10px var(--accent-green);
+    }
+
+    .hero-content h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.8rem;
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-title {
+      font-size: 1.25rem;
+      color: var(--accent-cyan);
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1.8rem;
+      font-size: 1.05rem;
+    }
+
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Moving Organizations Carousel / Marquee */
+    .marquee-section {
+      margin: 3.5rem 0;
+      border-top: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--card-border);
+      padding: 1.5rem 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .marquee-section::before, .marquee-section::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 100px;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .marquee-section::before { left: 0; background: linear-gradient(to right, var(--bg-dark), transparent); }
+    .marquee-section::after { right: 0; background: linear-gradient(to left, var(--bg-dark), transparent); }
+
+    .marquee-track {
+      display: flex;
+      width: calc(260px * 10);
+      animation: scrollMarquee 22s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(-260px * 5)); }
+    }
+
+    .org-card {
+      width: 260px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 0.8rem 1.2rem;
+      margin-right: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .org-icon {
+      font-size: 1.5rem;
+      color: var(--accent-cyan);
+    }
+
+    .org-info h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .org-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Skills Grid */
+    .skills-section h2, .section-header {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-category-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.8rem;
+      transition: var(--transition);
+    }
+
+    .skill-category-card:hover {
+      border-color: rgba(0, 242, 254, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .skill-category-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .pill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Experience Details Page */
+    .experience-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .exp-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 2rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exp-card:hover {
+      border-color: rgba(16, 185, 129, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .exp-role {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .exp-company {
+      color: var(--accent-cyan);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .exp-timeline {
+      padding: 0.3rem 0.9rem;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .exp-bullets {
+      list-style-type: none;
+      margin-top: 1rem;
+    }
+
+    .exp-bullets li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .exp-bullets li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--accent-green);
+      font-weight: bold;
+    }
+
+    .interactive-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      background: rgba(0, 242, 254, 0.1);
+      border: 1px solid rgba(0, 242, 254, 0.3);
+      color: var(--accent-cyan);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 1rem;
+    }
+
+    .interactive-btn:hover {
+      background: var(--accent-cyan);
+      color: #050b14;
+      transform: translateY(-2px);
+    }
+
+    /* Contact Page */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 2.5rem;
+    }
+
+    .contact-channels {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .channel-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .channel-box:hover {
+      border-color: var(--accent-cyan);
+      transform: translateX(6px);
+      background: rgba(26, 35, 54, 0.8);
+    }
+
+    .channel-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+    }
+
+    .whatsapp-style .channel-icon {
+      background: rgba(37, 211, 102, 0.15);
+      color: #25d366;
+    }
+
+    .email-style .channel-icon {
+      background: rgba(0, 242, 254, 0.15);
+      color: var(--accent-cyan);
+    }
+
+    .linkedin-style .channel-icon {
+      background: rgba(10, 102, 194, 0.15);
+      color: #0a66c2;
+    }
+
+    /* Direct Contact Form */
+    .form-container {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      color: white;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 12px rgba(0, 242, 254, 0.25);
+    }
+
+    .send-btn {
+      width: 100%;
+      padding: 0.9rem;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
+      border: none;
+      border-radius: 10px;
+      color: #050b14;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .send-btn:hover {
+      box-shadow: 0 0 25px rgba(0, 242, 254, 0.45);
+      transform: translateY(-2px);
+    }
+
+    /* Modal for Dynamic Experience Popup */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-content {
+      background: #111827;
+      border: 1px solid var(--accent-cyan);
+      border-radius: 18px;
+      max-width: 650px;
+      width: 100%;
+      padding: 2.2rem;
+      position: relative;
+      animation: modalScale 0.3s ease;
+    }
+
+    @keyframes modalScale {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.5rem;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .close-modal:hover { color: white; }
+
+    @media (max-width: 768px) {
+      .hero-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .avatar-wrapper {
+        width: 200px;
+        height: 200px;
+      }
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Main Navigation Buttons -->
+  <nav>
+    <div class="nav-container">
+      <button class="nav-btn active" onclick="switchPage('home')">
+        <i class="fa-solid fa-house"></i> Home
+      </button>
+      <button class="nav-btn" onclick="switchPage('experiences')">
+        <i class="fa-solid fa-briefcase"></i> Experiences
+      </button>
+      <button class="nav-btn" onclick="switchPage('contact')">
+        <i class="fa-solid fa-paper-plane"></i> Contact
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== 1. INTRODUCTION PAGE ==================== -->
+  <main id="home" class="page-section active">
+    
+    <div class="hero-grid">
+      <!-- Profile Visual -->
+      <div class="profile-card">
+        <div class="avatar-wrapper">
+          <!-- Using your professional portrait from your CV -->
+          <img src="profile.png" id="avatar" class="avatar-img" alt="Mohammed Rawha Mikdad" />
+        </div>
+        <div class="status-badge">
+          <span class="status-indicator"></span> Based in Uppsala, Sweden
+        </div>
+      </div>
+
+      <!-- Hero Biography -->
+      <div class="hero-content">
+        <h1>Hi, I'm <span class="gradient-text">Rawha Mikdad</span></h1>
+        <div class="hero-title">Operations & Industrial Analytics | MSc Student at Uppsala University</div>
+        <p class="hero-desc">
+          Proactive operations and administrative specialist with 4+ years of leadership in cross-functional workflows, preventive maintenance, and digital application development. Passionate about streamlining manufacturing systems and harnessing industrial data analytics.
+        </p>
+
+        <div class="quick-stats">
+          <div class="stat-card">
+            <div class="stat-number">4+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">3.2 MW</div>
+            <div class="stat-label">Solar Project Lead</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">35+</div>
+            <div class="stat-label">Engineers Led</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated Moving Organization Marquee -->
+    <div class="marquee-section">
+      <div class="marquee-track">
+        <!-- Item 1 -->
+        <div class="org-card">
+          <i class="fa-solid fa-building-columns org-icon"></i>
+          <div class="org-info">
+            <h4>Uppsala University</h4>
+            <p>MSc Industrial Management</p>
+          </div>
+        </div>
+        <!-- Item 2 -->
+        <div class="org-card">
+          <i class="fa-solid fa-industry org-icon"></i>
+          <div class="org-info">
+            <h4>BAT Bangladesh</h4>
+            <p>IWS Maintenance & Process Lead</p>
+          </div>
+        </div>
+        <!-- Item 3 -->
+        <div class="org-card">
+          <i class="fa-solid fa-graduation-cap org-icon"></i>
+          <div class="org-info">
+            <h4>BRAC University</h4>
+            <p>BSc Computer Science & Eng.</p>
+          </div>
+        </div>
+        <!-- Item 4 -->
+        <div class="org-card">
+          <i class="fa-solid fa-rocket org-icon"></i>
+          <div class="org-info">
+            <h4>Instantkaj.com</h4>
+            <p>Founder & Operations</p>
+          </div>
+        </div>
+        <!-- Item 5 -->
+        <div class="org-card">
+          <i class="fa-solid fa-beer-mug-empty org-icon"></i>
+          <div class="org-info">
+            <h4>V-Dala & Värmlands</h4>
+            <p>Hospitality Operations</p>
+          </div>
+        </div>
+        <!-- Duplicate Set for Seamless Infinity Scrolling -->
+        <div class="org-card">
+          <i class="fa-solid fa-building-columns org-icon"></i>
+          <div class="org-info">
+            <h4>Uppsala University</h4>
+            <p>MSc Industrial Management</p>
+          </div>
+        </div>
+        <div class="org-card">
+          <i class="fa-solid fa-industry org-icon"></i>
+          <div class="org-info">
+            <h4>BAT Bangladesh</h4>
+            <p>IWS Maintenance & Process Lead</p>
+          </div>
+        </div>
+        <div class="org-card">
+          <i class="fa-solid fa-graduation-cap org-icon"></i>
+          <div class="org-info">
+            <h4>BRAC University</h4>
+            <p>BSc Computer Science & Eng.</p>
+          </div>
+        </div>
+        <div class="org-card">
+          <i class="fa-solid fa-rocket org-icon"></i>
+          <div class="org-info">
+            <h4>Instantkaj.com</h4>
+            <p>Founder & Operations</p>
+          </div>
+        </div>
+        <div class="org-card">
+          <i class="fa-solid fa-beer-mug-empty org-icon"></i>
+          <div class="org-info">
+            <h4>V-Dala & Värmlands</h4>
+            <p>Hospitality Operations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Cloud Grid -->
+    <div class="skills-section">
+      <div class="section-header">
+        <i class="fa-solid fa-bolt gradient-text"></i> Core Proficiencies & Technologies
+      </div>
+      <div class="skills-grid">
+        <div class="skill-category-card">
+          <div class="skill-category-title">
+            <i class="fa-solid fa-gears"></i> Industrial & Operations
+          </div>
+          <div class="pill-cloud">
+            <span class="skill-pill">IWS (Integrated Work System)</span>
+            <span class="skill-pill">CIL / CL / DH DMS</span>
+            <span class="skill-pill">Preventive Maintenance</span>
+            <span class="skill-pill">Kaizen & 6W2H Loss Elimination</span>
+            <span class="skill-pill">Contractor Auditing</span>
+            <span class="skill-pill">AWS Certification</span>
+          </div>
+        </div>
+
+        <div class="skill-category-card">
+          <div class="skill-category-title">
+            <i class="fa-solid fa-code"></i> Tech & Digital Automation
+          </div>
+          <div class="pill-cloud">
+            <span class="skill-pill"><i class="fa-brands fa-python"></i> Python</span>
+            <span class="skill-pill">Microsoft Power Apps</span>
+            <span class="skill-pill">Power Automate & BI</span>
+            <span class="skill-pill">Database & Algorithms</span>
+            <span class="skill-pill">Video & Graphics Editing</span>
+            <span class="skill-pill">Advanced Excel</span>
+          </div>
+        </div>
+
+        <div class="skill-category-card">
+          <div class="skill-category-title">
+            <i class="fa-solid fa-users"></i> Leadership & Management
+          </div>
+          <div class="pill-cloud">
+            <span class="skill-pill">Cross-Functional Team Leadership</span>
+            <span class="skill-pill">35+ Member Technical Management</span>
+            <span class="skill-pill">Negotiation & Conflict Resolution</span>
+            <span class="skill-pill">Entrepreneurial Strategy (TAM/SAM)</span>
+            <span class="skill-pill">Bilingual & Adaptable</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 2. DETAILED EXPERIENCES PAGE ==================== -->
+  <main id="experiences" class="page-section">
+    <div class="section-header">
+      <i class="fa-solid fa-timeline gradient-text"></i> Career Milestones & Technical Leadership
+    </div>
+
+    <div class="experience-list">
+      <!-- BAT - Maintenance Lead -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">IWS Maintenance Lead</div>
+            <div class="exp-company">British American Tobacco (BAT) &bull; Ashulia, Bangladesh</div>
+          </div>
+          <div class="exp-timeline">01/2026 - 08/2026</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Spearheaded factory-to-factory machinery relocation, securing rapid ramp-ups to high MTBF and target OEE levels.</li>
+          <li>Directed 35+ technical specialists in executing major machine overhauls, earning an organizational award for operational excellence.</li>
+          <li>Independently engineered and launched <strong>"Spare-sync"</strong>—a custom app for spare parts cannibalization tracking and automated dispatches.</li>
+        </ul>
+        <button class="interactive-btn" onclick="openDetails('Spare-sync App & Relocation Project', 'During my role as IWS Maintenance Lead, I engineered the Spare-sync PowerApp to eliminate manual inventory lags in spare parts cannibalization. In addition, I successfully led the relocation of core manufacturing lines between facilities under tight deadlines while safeguarding equipment reliability.')">
+          <i class="fa-solid fa-circle-info"></i> View Deep Dive & Learnings
+        </button>
+      </div>
+
+      <!-- BAT - Process Lead -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">IWS Process Lead</div>
+            <div class="exp-company">British American Tobacco (BAT) &bull; Dhaka, Bangladesh</div>
+          </div>
+          <div class="exp-timeline">06/2024 - 12/2025</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Global pioneer in incorporating Kaymich technology onto Protos 90ER equipment across BAT manufacturing units.</li>
+          <li>Implemented IWS loss elimination methodologies (6W2H, IPS, Daily Management Systems) to boost continuous throughput.</li>
+          <li>Headed the change management committee to eliminate line bottlenecks through structured Kaizen initiatives.</li>
+        </ul>
+        <button class="interactive-btn" onclick="openDetails('Kaymich Tech Incorporation', 'This milestone project marked the first global deployment of Kaymich glue-detection technology on high-speed Protos 90ER maker units. I managed vendor technical alignment, sensor calibrations, and operator upskilling.')">
+          <i class="fa-solid fa-circle-info"></i> View Technical Specs
+        </button>
+      </div>
+
+      <!-- BAT - Sustainability Officer -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Sustainability Officer</div>
+            <div class="exp-company">British American Tobacco (BAT) &bull; Dhaka, Bangladesh</div>
+          </div>
+          <div class="exp-timeline">01/2022 - 05/2024</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Delivered a <strong>3.2 MW solar infrastructure project</strong>, slashing factory carbon emissions by 35% and feeding surplus power back to the grid.</li>
+          <li>Spearheaded Alliance for Water Stewardship (AWS) standards, attaining a 32% industrial water recycling rate via ETP, STP, and RO purification.</li>
+          <li>Deployed <strong>"Innometrics"</strong> to comprehensively digitize contractor audits and daily safety permits.</li>
+        </ul>
+        <button class="interactive-btn" onclick="openDetails('3.2 MW Solar & AWS Water Project', 'Managed the end-to-end solar grid installation including rooftop structural approvals, high-voltage inverters, and national grid synchronization. Maintained strict compliance under international AWS water preservation standards.')">
+          <i class="fa-solid fa-circle-info"></i> View Impact Report
+        </button>
+      </div>
+
+      <!-- Instantkaj Founder -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Founder</div>
+            <div class="exp-company">Instantkaj.com &bull; Dhaka, Bangladesh</div>
+          </div>
+          <div class="exp-timeline">10/2020 - 03/2022</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Bootstrapped and scaled a multi-sided freelance marketplace connecting 800+ freelancers with 120+ vetted employers.</li>
+          <li>Managed financial projections, market sizing (TAM/SAM/SOM), and product growth cycles through agile development.</li>
+        </ul>
+        <button class="interactive-btn" onclick="openDetails('Startup Journey: Instantkaj', 'As a founder, I led customer discovery, built early UI wireframes, and pitched to regional startup accelerators while maintaining a 60% client re-engagement rate.')">
+          <i class="fa-solid fa-circle-info"></i> View Founder Notes
+        </button>
+      </div>
+
+      <!-- Uppsala Student Nations -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Hospitality & Service Team Member</div>
+            <div class="exp-company">V-Dala Nation & Värmlands Nation &bull; Uppsala, Sweden</div>
+          </div>
+          <div class="exp-timeline">09/2026 - Present</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Delivering high-energy front-of-house operations, bar, and wardrobe support for large-scale university gasques and formal banquets.</li>
+          <li>Thriving in multicultural, bilingual Swedish environments with quick adaptability and poise under intense rush periods.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 3. CONTACT & CONNECT PAGE ==================== -->
+  <main id="contact" class="page-section">
+    <div class="section-header">
+      <i class="fa-solid fa-envelope-open-text gradient-text"></i> Connect & Instant Messaging
+    </div>
+
+    <div class="contact-grid">
+      <!-- Media Choices -->
+      <div class="contact-channels">
+        <!-- Direct WhatsApp Trigger -->
+        <a href="https://wa.me/46769664023?text=Hi%20Rawha,%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect!" target="_blank" class="channel-box whatsapp-style">
+          <div class="channel-icon">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <div>
+            <h4>Message on WhatsApp</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">(+46) 769664023 &bull; Instant Chat</p>
+          </div>
+        </a>
+
+        <!-- Direct Email -->
+        <a href="mailto:rawhamikdadchowdhury@gmail.com" class="channel-box email-style">
+          <div class="channel-icon">
+            <i class="fa-regular fa-envelope"></i>
+          </div>
+          <div>
+            <h4>Direct Email</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">rawhamikdadchowdhury@gmail.com</p>
+          </div>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com" target="_blank" class="channel-box linkedin-style">
+          <div class="channel-icon">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </div>
+          <div>
+            <h4>Professional Network</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Connect with me on LinkedIn</p>
+          </div>
+        </a>
+
+        <!-- Location Badge -->
+        <div style="padding: 1.5rem; background: var(--card-bg); border-radius: 14px; border: 1px solid var(--card-border);">
+          <div style="color: var(--accent-green); font-weight: 600; margin-bottom: 0.4rem;">
+            <i class="fa-solid fa-map-pin"></i> Current Residence
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">
+            Sernanders väg 1, Flogsta<br>75261 Uppsala, Sweden
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Form: Creates Mailto or WhatsApp payload -->
+      <div class="form-container">
+        <h3 style="margin-bottom: 1.2rem; font-family: 'Space Grotesk', sans-serif;">Send a Direct Message</h3>
+        <form id="contactForm" onsubmit="handleFormSubmit(event)">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" class="form-input" placeholder="e.g. Johan Andersson" required>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject / Purpose</label>
+            <input type="text" id="subject" class="form-input" placeholder="Collaboration, Job Opportunity, etc." required>
+          </div>
+          <div class="form-group">
+            <label for="channel">Select Preferred Contact Delivery</label>
+            <select id="channel" class="form-input">
+              <option value="email">Send via Email (Default Mail App)</option>
+              <option value="whatsapp">Send via WhatsApp directly</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" class="form-textarea" placeholder="Write your note or query here..." required></textarea>
+          </div>
+          <button type="submit" class="send-btn">
+            <i class="fa-solid fa-paper-plane"></i> Transmit Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Interactive Modal Dialog -->
+  <div id="projectModal" class="modal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal()">&times;</button>
+      <h3 id="modalTitle" style="color: var(--accent-cyan); margin-bottom: 1rem; font-family: 'Space Grotesk'; font-size: 1.5rem;"></h3>
+      <p id="modalBody" style="color: #cbd5e1; line-height: 1.7; font-size: 1rem;"></p>
+      <div style="margin-top: 1.5rem; text-align: right;">
+        <button class="interactive-btn" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching engine
+    function switchPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      
+      const targetPage = document.getElementById(pageId);
+      if (targetPage) targetPage.classList.add('active');
+
+      const activeBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => b.getAttribute('onclick').includes(pageId));
+      if (activeBtn) activeBtn.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Modal popup system
+    function openDetails(title, text) {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalBody').innerText = text;
+      document.getElementById('projectModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('projectModal').style.display = 'none';
+    }
+
+    // Contact Form submission handler
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const subject = document.getElementById('subject').value;
+      const channel = document.getElementById('channel').value;
+      const message = document.getElementById('message').value;
+
+      if (channel === 'whatsapp') {
+        const textPayload = encodeURIComponent(`Hi Rawha, my name is ${name}. Subject: ${subject}. Message: ${message}`);
+        window.open(`https://wa.me/46769664023?text=${textPayload}`, '_blank');
+      } else {
+        const mailtoUrl = `mailto:rawhamikdadchowdhury@gmail.com?subject=${encodeURIComponent(subject + ' - from ' + name)}&body=${encodeURIComponent(message + '\n\nSender: ' + name)}`;
+        window.location.href = mailtoUrl;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,1067 +1,441 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mohammed Rawha Mikdad | Portfolio</title>
-  <!-- Google Fonts & Font Awesome Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <style>
-    :root {
-      --bg-dark: #0a0d14;
-      --card-bg: rgba(18, 24, 38, 0.75);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --accent-cyan: #00f2fe;
-      --accent-green: #10b981;
-      --accent-purple: #8b5cf6;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --glass-glow: rgba(0, 242, 254, 0.15);
-      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Ambient background gradient spots */
-    .ambient-glow {
-      position: fixed;
-      width: 500px;
-      height: 500px;
-      border-radius: 50%;
-      filter: blur(140px);
-      z-index: -1;
-      opacity: 0.18;
-      pointer-events: none;
-    }
-    .glow-1 { top: -100px; left: -100px; background: var(--accent-cyan); }
-    .glow-2 { bottom: -100px; right: -100px; background: var(--accent-green); }
-
-    /* Interactive Navigation Bar */
-    nav {
-      position: sticky;
-      top: 1.5rem;
-      z-index: 100;
-      display: flex;
-      justify-content: center;
-      margin: 0 1.5rem;
-    }
-
-    .nav-container {
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--card-border);
-      border-radius: 100px;
-      padding: 0.5rem 1rem;
-      display: flex;
-      gap: 0.5rem;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-    }
-
-    .nav-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      padding: 0.65rem 1.4rem;
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: var(--transition);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .nav-btn:hover {
-      color: var(--text-main);
-    }
-
-    .nav-btn.active {
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
-      color: #050b14;
-      box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
-    }
-
-    /* Page View Container System */
-    .page-section {
-      display: none;
-      max-width: 1100px;
-      margin: 2.5rem auto 5rem;
-      padding: 0 1.5rem;
-      animation: fadeIn 0.45s ease forwards;
-    }
-
-    .page-section.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Hero Section */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.6fr;
-      gap: 3rem;
-      align-items: center;
-      margin-bottom: 4rem;
-    }
-
-    .profile-card {
-      position: relative;
-      text-align: center;
-    }
-
-    .avatar-wrapper {
-      position: relative;
-      width: 270px;
-      height: 270px;
-      margin: 0 auto 1.5rem;
-    }
-
-    .avatar-wrapper::after {
-      content: '';
-      position: absolute;
-      inset: -5px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
-      z-index: -1;
-      filter: blur(8px);
-      animation: pulse 4s infinite alternate;
-    }
-
-    @keyframes pulse {
-      0% { transform: scale(0.98); opacity: 0.6; }
-      100% { transform: scale(1.02); opacity: 1; }
-    }
-
-    .avatar-img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid rgba(255, 255, 255, 0.15);
-      background-color: #1e293b;
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 1rem;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 50px;
-      color: var(--accent-green);
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .status-indicator {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-green);
-      box-shadow: 0 0 10px var(--accent-green);
-    }
-
-    .hero-content h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2.8rem;
-      line-height: 1.15;
-      font-weight: 700;
-      margin-bottom: 0.8rem;
-    }
-
-    .gradient-text {
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-title {
-      font-size: 1.25rem;
-      color: var(--accent-cyan);
-      font-weight: 500;
-      margin-bottom: 1.2rem;
-    }
-
-    .hero-desc {
-      color: var(--text-muted);
-      line-height: 1.7;
-      margin-bottom: 1.8rem;
-      font-size: 1.05rem;
-    }
-
-    .quick-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    .stat-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 1rem;
-      text-align: center;
-    }
-
-    .stat-number {
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--accent-cyan);
-      font-family: 'Space Grotesk', sans-serif;
-    }
-
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    /* Moving Organizations Carousel / Marquee */
-    .marquee-section {
-      margin: 3.5rem 0;
-      border-top: 1px solid var(--card-border);
-      border-bottom: 1px solid var(--card-border);
-      padding: 1.5rem 0;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .marquee-section::before, .marquee-section::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      width: 100px;
-      height: 100%;
-      z-index: 2;
-      pointer-events: none;
-    }
-    .marquee-section::before { left: 0; background: linear-gradient(to right, var(--bg-dark), transparent); }
-    .marquee-section::after { right: 0; background: linear-gradient(to left, var(--bg-dark), transparent); }
-
-    .marquee-track {
-      display: flex;
-      width: calc(260px * 10);
-      animation: scrollMarquee 22s linear infinite;
-    }
-
-    .marquee-track:hover {
-      animation-play-state: paused;
-    }
-
-    @keyframes scrollMarquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(calc(-260px * 5)); }
-    }
-
-    .org-card {
-      width: 260px;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 0.8rem 1.2rem;
-      margin-right: 1.5rem;
-      flex-shrink: 0;
-    }
-
-    .org-icon {
-      font-size: 1.5rem;
-      color: var(--accent-cyan);
-    }
-
-    .org-info h4 {
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    .org-info p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Skills Grid */
-    .skills-section h2, .section-header {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.8rem;
-      margin-bottom: 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .skill-category-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 1.8rem;
-      transition: var(--transition);
-    }
-
-    .skill-category-card:hover {
-      border-color: rgba(0, 242, 254, 0.3);
-      transform: translateY(-4px);
-    }
-
-    .skill-category-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--accent-cyan);
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .pill-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .skill-pill {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 0.4rem 0.8rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: #cbd5e1;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    /* Experience Details Page */
-    .experience-list {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-    }
-
-    .exp-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 2rem;
-      transition: var(--transition);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .exp-card:hover {
-      border-color: rgba(16, 185, 129, 0.35);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-    }
-
-    .exp-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 1rem;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .exp-role {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .exp-company {
-      color: var(--accent-cyan);
-      font-size: 1rem;
-      font-weight: 600;
-    }
-
-    .exp-timeline {
-      padding: 0.3rem 0.9rem;
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 50px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .exp-bullets {
-      list-style-type: none;
-      margin-top: 1rem;
-    }
-
-    .exp-bullets li {
-      position: relative;
-      padding-left: 1.5rem;
-      margin-bottom: 0.75rem;
-      color: #cbd5e1;
-      line-height: 1.6;
-      font-size: 0.95rem;
-    }
-
-    .exp-bullets li::before {
-      content: '▹';
-      position: absolute;
-      left: 0;
-      color: var(--accent-green);
-      font-weight: bold;
-    }
-
-    .interactive-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.6rem 1.2rem;
-      border-radius: 8px;
-      background: rgba(0, 242, 254, 0.1);
-      border: 1px solid rgba(0, 242, 254, 0.3);
-      color: var(--accent-cyan);
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: var(--transition);
-      margin-top: 1rem;
-    }
-
-    .interactive-btn:hover {
-      background: var(--accent-cyan);
-      color: #050b14;
-      transform: translateY(-2px);
-    }
-
-    /* Contact Page */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr;
-      gap: 2.5rem;
-    }
-
-    .contact-channels {
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-    }
-
-    .channel-box {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 1.5rem;
-      cursor: pointer;
-      transition: var(--transition);
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .channel-box:hover {
-      border-color: var(--accent-cyan);
-      transform: translateX(6px);
-      background: rgba(26, 35, 54, 0.8);
-    }
-
-    .channel-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-    }
-
-    .whatsapp-style .channel-icon {
-      background: rgba(37, 211, 102, 0.15);
-      color: #25d366;
-    }
-
-    .email-style .channel-icon {
-      background: rgba(0, 242, 254, 0.15);
-      color: var(--accent-cyan);
-    }
-
-    .linkedin-style .channel-icon {
-      background: rgba(10, 102, 194, 0.15);
-      color: #0a66c2;
-    }
-
-    /* Direct Contact Form */
-    .form-container {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 2rem;
-    }
-
-    .form-group {
-      margin-bottom: 1.25rem;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 0.4rem;
-      font-weight: 500;
-    }
-
-    .form-input, .form-textarea {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 0.85rem 1rem;
-      color: white;
-      font-family: inherit;
-      font-size: 0.95rem;
-      transition: var(--transition);
-    }
-
-    .form-input:focus, .form-textarea:focus {
-      outline: none;
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 12px rgba(0, 242, 254, 0.25);
-    }
-
-    .send-btn {
-      width: 100%;
-      padding: 0.9rem;
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
-      border: none;
-      border-radius: 10px;
-      color: #050b14;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: var(--transition);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-    }
-
-    .send-btn:hover {
-      box-shadow: 0 0 25px rgba(0, 242, 254, 0.45);
-      transform: translateY(-2px);
-    }
-
-    /* Modal for Dynamic Experience Popup */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(8px);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-    }
-
-    .modal-content {
-      background: #111827;
-      border: 1px solid var(--accent-cyan);
-      border-radius: 18px;
-      max-width: 650px;
-      width: 100%;
-      padding: 2.2rem;
-      position: relative;
-      animation: modalScale 0.3s ease;
-    }
-
-    @keyframes modalScale {
-      from { transform: scale(0.9); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    .close-modal {
-      position: absolute;
-      top: 1.2rem;
-      right: 1.5rem;
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-    .close-modal:hover { color: white; }
-
-    @media (max-width: 768px) {
-      .hero-grid, .contact-grid {
-        grid-template-columns: 1fr;
-      }
-      .avatar-wrapper {
-        width: 200px;
-        height: 200px;
-      }
-      .hero-content h1 {
-        font-size: 2.2rem;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<title>Rawha Mikdad portfolio</title>
+<meta name="claude:search" content="A one-page 3D portfolio told as a life journey. Visitors scroll along a fine steel blue line past models drawn like architectural studies: a university auditorium, a laptop, a digital platform matching freelancers with employers, a solar factory, a production line, a performance dial, a factory move and Uppsala, on a dark background. Each chapter has a small game. Also a personal website, online CV or resume.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rawha Mikdad: from leading a university computer club to safety, operations and maintenance leadership at BAT Bangladesh, and now Industrial Analytics at Uppsala University.">
+<meta name="theme-color" content="#17161b">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<!-- ICONS: Lucide (ISC), Simple Icons (CC0) and Devicon (MIT). Brand marks belong to their owners. -->
+<svg hidden><symbol id="i-python" viewBox="0 0 24 24"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></symbol><symbol id="i-java" viewBox="0 0 128 128"><path d="M47.617 98.12c-19.192 5.362 11.677 16.439 36.115 5.969-4.003-1.556-6.874-3.351-6.874-3.351-10.897 2.06-15.952 2.222-25.844 1.092-8.164-.935-3.397-3.71-3.397-3.71zm33.189-10.46c-14.444 2.779-22.787 2.69-33.354 1.6-8.171-.845-2.822-4.805-2.822-4.805-21.137 7.016 11.767 14.977 41.309 6.336-3.14-1.106-5.133-3.131-5.133-3.131zm11.319-60.575c.001 0-42.731 10.669-22.323 34.187 6.024 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.793 15.634-29.58zm9.998 81.144s3.529 2.91-3.888 5.159c-14.102 4.272-58.706 5.56-71.095.171-4.45-1.938 3.899-4.625 6.526-5.192 2.739-.593 4.303-.485 4.303-.485-4.952-3.487-32.013 6.85-13.742 9.815 49.821 8.076 90.817-3.637 77.896-9.468zM85 77.896c2.395-1.634 5.703-3.053 5.703-3.053s-9.424 1.685-18.813 2.474c-11.494.964-23.823 1.154-30.012.326-14.652-1.959 8.033-7.348 8.033-7.348s-8.812-.596-19.644 4.644C17.455 81.134 61.958 83.958 85 77.896zm5.609 15.145c-.108.29-.468.616-.468.616 31.273-8.221 19.775-28.979 4.822-23.725-1.312.464-2 1.543-2 1.543s.829-.334 2.678-.72c7.559-1.575 18.389 10.119-5.032 22.286zM64.181 70.069c-4.614-10.429-20.26-19.553.007-35.559C89.459 14.563 76.492 1.587 76.492 1.587c5.23 20.608-18.451 26.833-26.999 39.667-5.821 8.745 2.857 18.142 14.688 28.815zm27.274 51.748c-19.187 3.612-42.854 3.191-56.887.874 0 0 2.874 2.38 17.646 3.331 22.476 1.437 57-.8 57.816-11.436.001 0-1.57 4.032-18.575 7.231z"/></symbol><symbol id="i-sap" viewBox="0 0 24 24"><path d="M0 6.064v11.872h12.13L24 6.064zm3.264 2.208h.005c.863.001 1.915.245 2.676.633l-.82 1.43c-.835-.404-1.255-.442-1.73-.467-.708-.038-1.064.215-1.069.488-.007.332.669.633 1.305.838.964.306 2.19.715 2.377 1.9L7.77 8.437h2.046l2.064 5.576-.007-5.575h2.37c2.257 0 3.318.764 3.318 2.519 0 1.575-1.09 2.514-2.936 2.514h-.763l-.01 2.094-3.588-.003-.25-.908c-.37.122-.787.189-1.23.189-.456 0-.885-.071-1.263-.2l-.358.919-2 .006.09-.462c-.029.025-.057.05-.087.074-.535.43-1.208.629-2.037.644l-.213.002a5.075 5.075 0 0 1-2.581-.675l.73-1.448c.79.467 1.286.572 1.956.558.347-.007.598-.07.761-.239a.557.557 0 0 0 .156-.369c.007-.376-.53-.553-1.185-.756-.531-.164-1.135-.389-1.606-.735-.559-.41-.825-.924-.812-1.65a1.99 1.99 0 0 1 .566-1.377c.519-.537 1.357-.863 2.363-.863zm10.597 1.67v1.904h.521c.694 0 1.247-.23 1.248-.964 0-.709-.554-.94-1.248-.94zm-5.087.767l-.748 2.362c.223.085.481.133.757.133.268 0 .52-.047.742-.126l-.736-2.37z"/></symbol><symbol id="i-excel" viewBox="0 0 24 24"><path d="M23 1.5q.41 0 .7.3.3.29.3.7v19q0 .41-.3.7-.29.3-.7.3H7q-.41 0-.7-.3-.3-.29-.3-.7V18H1q-.41 0-.7-.3-.3-.29-.3-.7V7q0-.41.3-.7Q.58 6 1 6h5V2.5q0-.41.3-.7.29-.3.7-.3zM6 13.28l1.42 2.66h2.14l-2.38-3.87 2.34-3.8H7.46l-1.3 2.4-.05.08-.04.09-.64-1.28-.66-1.29H2.59l2.27 3.82-2.48 3.85h2.16zM14.25 21v-3H7.5v3zm0-4.5v-3.75H12v3.75zm0-5.25V7.5H12v3.75zm0-5.25V3H7.5v3zm8.25 15v-3h-6.75v3zm0-4.5v-3.75h-6.75v3.75zm0-5.25V7.5h-6.75v3.75zm0-5.25V3h-6.75v3Z"/></symbol><symbol id="i-powerbi" viewBox="0 0 24 24"><path d="M10 12a1 1 0 0 1 1 1v11H4a1 1 0 0 1-1-1V13a1 1 0 0 1 1-1h6Zm-2-.5V7a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17h-4.5V13a1.5 1.5 0 0 0-1.5-1.5H8Zm5-6V1a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v22a1 1 0 0 1-1 1h-3.5V7A1.5 1.5 0 0 0 15 5.5h-2Z"/></symbol><symbol id="i-powerapps" viewBox="0 0 24 24"><path d="M19.012,18.027L14.261,23.21C14.072,23.417 13.803,23.535 13.523,23.535C13.242,23.535 12.974,23.417 12.784,23.21L8.636,18.685C8.286,18.304 8.286,17.712 8.636,17.332L12.902,12.677C13.251,12.296 13.251,11.704 12.902,11.323L8.636,6.668C8.286,6.288 8.286,5.696 8.636,5.315L12.784,0.79C12.974,0.583 13.242,0.465 13.523,0.465C13.803,0.465 14.072,0.583 14.261,0.79L19.012,5.973C18.598,5.977 18.203,6.153 17.924,6.459L14.084,10.647C13.387,11.409 13.387,12.591 14.084,13.353L17.924,17.541C18.217,17.861 18.614,18.023 19.012,18.027ZM11.399,22.438L10.772,23.154C10.582,23.372 10.307,23.496 10.018,23.496C9.73,23.496 9.455,23.372 9.265,23.154L0.371,12.989C-0.124,12.426 -0.124,11.574 0.371,11.011L9.265,0.846C9.455,0.628 9.73,0.504 10.018,0.504C10.307,0.504 10.582,0.628 10.772,0.846L11.399,1.562L8.268,4.978C7.743,5.548 7.743,6.436 8.268,7.006L12.534,11.661C12.708,11.852 12.708,12.148 12.534,12.339L8.268,16.994C7.743,17.564 7.743,18.452 8.268,19.022L11.399,22.438ZM19.756,17.216C19.567,17.414 19.304,17.527 19.03,17.527C18.749,17.527 18.482,17.409 18.292,17.203L14.453,13.015C13.93,12.444 13.93,11.556 14.453,10.985L18.292,6.797C18.482,6.591 18.749,6.473 19.03,6.473C19.304,6.473 19.567,6.586 19.756,6.784L23.606,10.985C24.131,11.556 24.131,12.444 23.606,13.015L19.756,17.216Z"/></symbol><symbol id="i-powerautomate" viewBox="0 0 24 24"><path d="m20.079 7.235 3.666 4.097c.34.38.34.956 0 1.336l-7.63 8.528c-.19.213-.462.334-.748.334H7.289l12.79-14.295ZM6.789 21.53H1.005c-.867 0-1.326-1.025-.748-1.671L15.748 2.545c.139.057.265.145.367.259l3.631 4.058a.478.478 0 0 0-.039.039L6.916 21.197a.497.497 0 0 0-.127.333Zm8.356-19.06-8.192 9.155L.257 4.141c-.578-.646-.119-1.671.748-1.671h14.14Z"/></symbol><symbol id="i-sharepoint" viewBox="0 0 24 24"><path d="M24 13.5q0 1.242-.475 2.332-.474 1.09-1.289 1.904-.814.815-1.904 1.29-1.09.474-2.332.474-.762 0-1.523-.2-.106.997-.557 1.858-.451.862-1.154 1.494-.704.633-1.606.99-.902.358-1.91.358-1.09 0-2.045-.416-.955-.416-1.664-1.125-.709-.709-1.125-1.664Q6 19.84 6 18.75q0-.188.018-.375.017-.188.04-.375H.997q-.41 0-.703-.293T0 17.004V6.996q0-.41.293-.703T.996 6h3.54q.14-1.277.726-2.373.586-1.096 1.488-1.904Q7.652.914 8.807.457 9.96 0 11.25 0q1.395 0 2.625.533T16.02 1.98q.914.915 1.447 2.145T18 6.75q0 .188-.012.375-.011.188-.035.375 1.242 0 2.344.469 1.101.468 1.928 1.277.826.809 1.3 1.904Q24 12.246 24 13.5zm-12.75-12q-.973 0-1.857.34-.885.34-1.577.943-.691.604-1.154 1.43Q6.2 5.039 6.06 6h4.945q.41 0 .703.293t.293.703v4.945l.21-.035q.212-.75.61-1.424.399-.673.944-1.218.545-.545 1.213-.944.668-.398 1.43-.61.093-.503.093-.96 0-1.09-.416-2.045-.416-.955-1.125-1.664-.709-.709-1.664-1.125Q12.34 1.5 11.25 1.5zM6.117 15.902q.54 0 1.06-.111.522-.111.932-.37.41-.257.662-.679.252-.422.252-1.055 0-.632-.263-1.054-.264-.422-.662-.703-.399-.282-.856-.463l-.855-.34q-.399-.158-.662-.334-.264-.176-.264-.445 0-.2.14-.323.141-.123.335-.193.193-.07.404-.094.21-.023.351-.023.598 0 1.055.152.457.153.95.457V8.543q-.282-.082-.522-.14-.24-.06-.475-.1-.234-.041-.486-.059-.252-.017-.557-.017-.515 0-1.054.117-.54.117-.979.375-.44.258-.715.68-.275.421-.275 1.03 0 .598.263.997.264.398.663.68.398.28.855.474l.856.363q.398.17.662.358.263.187.263.457 0 .222-.123.351-.123.13-.31.2-.188.07-.393.087-.205.018-.369.018-.703 0-1.248-.234-.545-.235-1.107-.621v1.875q1.195.468 2.472.468zM11.25 22.5q.773 0 1.453-.293t1.19-.803q.51-.51.808-1.195.299-.686.299-1.459 0-.668-.223-1.277-.222-.61-.62-1.096-.4-.486-.95-.826-.55-.34-1.207-.48v1.933q0 .41-.293.703t-.703.293H7.57q-.07.375-.07.75 0 .773.293 1.459t.803 1.195q.51.51 1.195.803.686.293 1.459.293zM18 18q.926 0 1.746-.352.82-.351 1.436-.966.615-.616.966-1.43.352-.815.352-1.752 0-.926-.352-1.746-.351-.82-.966-1.436-.616-.615-1.436-.966Q18.926 9 18 9t-1.74.357q-.815.358-1.43.973t-.973 1.43q-.357.814-.357 1.74 0 .129.006.258t.017.258q.551.27 1.02.65t.838.855q.369.475.627 1.026.258.55.387 1.148Q17.18 18 18 18Z"/></symbol><symbol id="i-numpy" viewBox="0 0 24 24"><path d="M10.315 4.876L6.3048 2.8517l-4.401 2.1965 4.1186 2.0683zm1.8381.9277l4.2045 2.1223-4.3622 2.1906-4.125-2.0718zm5.6153-2.9213l4.3193 2.1658-3.863 1.9402-4.2131-2.1252zm-1.859-.9329L12.021 0 8.1742 1.9193l4.0068 2.0208zm-3.0401 16.7443V24l4.7107-2.3507-.0053-5.3085zm4.7037-4.2057l-.0052-5.2528-4.6985 2.3356v5.2546zm5.6553-.9845v5.327l-4.0178 2.0052-.0029-5.3028zm0-1.8626V6.4214l-4.0253 2.001.0034 5.2633zM11.2062 11.571L8.0333 9.9756v6.895s-3.8804-8.2564-4.2399-8.998c-.0463-.0957-.2371-.2007-.2858-.2262C2.8118 7.2812.773 6.2485.773 6.2485V18.43l2.8204 1.5076v-6.3674s3.8392 7.3775 3.878 7.458c.0389.0807.4245.8582.8362 1.1314.5485.363 2.8992 1.7766 2.8992 1.7766z"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol><symbol id="i-warehouse" viewBox="0 0 24 24"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><rect width="12" height="12" x="6" y="10"/></symbol><symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol><symbol id="i-chart-line" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></symbol><symbol id="i-calendar-check" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-hard-hat" viewBox="0 0 24 24"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M14 6a6 6 0 0 1 6 6v3"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><rect x="2" y="15" width="20" height="4" rx="1"/></symbol><symbol id="i-presentation" viewBox="0 0 24 24"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol><symbol id="i-split" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol><symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></symbol><symbol id="i-square-kanban" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol><symbol id="i-clapperboard" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="m21 21-6-6m6 6v-4.8m0 4.8h-4.8"/><path d="M3 16.2V21m0 0h4.8M3 21l6-6"/><path d="M21 7.8V3m0 0h-4.8M21 3l-6 6"/><path d="M3 7.8V3m0 0h4.8M3 3l6 6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z"/></symbol><symbol id="i-pointer" viewBox="0 0 24 24"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.500V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.800 0-4.500-.86-5.990-2.340l-3.600-3.600a2 2 0 0 1 2.830-2.820L7 15"/></symbol></svg>
+<a class="skip" href="#record">Skip to experience</a>
+<canvas id="canvas" aria-hidden="true"></canvas>
+<p id="loading" role="status"><span>Preparing the journey</span><i><b></b></i></p>
 
-  <div class="ambient-glow glow-1"></div>
-  <div class="ambient-glow glow-2"></div>
-
-  <!-- Main Navigation Buttons -->
-  <nav>
-    <div class="nav-container">
-      <button class="nav-btn active" onclick="switchPage('home')">
-        <i class="fa-solid fa-house"></i> Home
-      </button>
-      <button class="nav-btn" onclick="switchPage('experiences')">
-        <i class="fa-solid fa-briefcase"></i> Experiences
-      </button>
-      <button class="nav-btn" onclick="switchPage('contact')">
-        <i class="fa-solid fa-paper-plane"></i> Contact
-      </button>
-    </div>
+<header>
+  <nav class="top" aria-label="Main">
+    <a class="home" href="#start" aria-label="Rawha Mikdad, back to the top">Rawha Mikdad</a>
+    <a class="rise-up" href="#start" aria-label="Back to the top"><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+    <a class="walk" href="#club">Journey</a>
+    <a href="#projects">Projects</a> <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a> <a href="#contact">Contact</a>
   </nav>
+</header>
+<a class="up" href="#start" aria-label="Back to the top"><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+<div id="hand" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-pointer"/></svg></div>
 
-  <!-- ==================== 1. INTRODUCTION PAGE ==================== -->
-  <main id="home" class="page-section active">
-    
-    <div class="hero-grid">
-      <!-- Profile Visual -->
-      <div class="profile-card">
-        <div class="avatar-wrapper">
-          <!-- Using your professional portrait from your CV -->
-          <img src="profile.png" id="avatar" class="avatar-img" alt="Mohammed Rawha Mikdad" />
-        </div>
-        <div class="status-badge">
-          <span class="status-indicator"></span> Based in Uppsala, Sweden
-        </div>
-      </div>
+<nav class="trail" aria-label="Chapters">
+  <a href="#start">Start</a><a href="#club">Club</a><a href="#software">Software</a><a href="#startup">Startup</a><a href="#safety">Safety</a><a href="#operations">Operations</a><a href="#maintenance">Maintenance</a><a href="#relocation">Relocation</a><a href="#uppsala">Uppsala</a>
+</nav>
 
-      <!-- Hero Biography -->
-      <div class="hero-content">
-        <h1>Hi, I'm <span class="gradient-text">Rawha Mikdad</span></h1>
-        <div class="hero-title">Operations & Industrial Analytics | MSc Student at Uppsala University</div>
-        <p class="hero-desc">
-          Proactive operations and administrative specialist with 4+ years of leadership in cross-functional workflows, preventive maintenance, and digital application development. Passionate about streamlining manufacturing systems and harnessing industrial data analytics.
-        </p>
+<main>
+<!-- THE JOURNEY. data-stop links each chapter to its 3D model in js/stops.js.
+     In each chapter: facts = key numbers, view = what you learned, tags = the same in short. -->
+<section class="stop" id="start" data-stop="start">
+  <div class="copy">
+    <h1><span class="hi">Hi, I am</span> Rawha Mikdad</h1>
+    <p class="tagline">I am a <span class="words"><span style="--w:#7fc8cf">problem solver</span><span style="--w:#9fbad6">factory leader</span><span style="--w:#e6a692">guitar player</span><span style="--w:#96c9a8">traveler</span><span style="--w:#bdb0e6">learner</span><span style="--w:#e9c46a">listener</span><span style="--w:#f09bb5">team player</span></span></p>
+    <p class="lead">I studied computer science, then spent <b>more than four years at BAT Bangladesh</b> leading people and machines. Now I study <b>Industrial Analytics at Uppsala University</b>.</p>
+    <p class="me">I work hard, learn fast and like turning strangers into friends.</p>
+    <p class="open">Open to a summer internship, an MSc thesis project or a <span style="white-space:nowrap">part-time</span> role in Uppsala and Stockholm.</p>
+    <a class="go" href="#club"><span>Scroll into my story</span><small>8 chapters, 8 small games</small><svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+    <p class="actions">
+      <a class="button quiet" href="mailto:rawhamikdadchowdhury@gmail.com">Email me</a>
+      <a class="button quiet" href="assets/Rawha_Mikdad_CV.pdf" data-cv>Open my CV</a>
+    </p>
+  </div>
+</section>
 
-        <div class="quick-stats">
-          <div class="stat-card">
-            <div class="stat-number">4+</div>
-            <div class="stat-label">Years Experience</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number">3.2 MW</div>
-            <div class="stat-label">Solar Project Lead</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number">35+</div>
-            <div class="stat-label">Engineers Led</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Animated Moving Organization Marquee -->
-    <div class="marquee-section">
-      <div class="marquee-track">
-        <!-- Item 1 -->
-        <div class="org-card">
-          <i class="fa-solid fa-building-columns org-icon"></i>
-          <div class="org-info">
-            <h4>Uppsala University</h4>
-            <p>MSc Industrial Management</p>
-          </div>
-        </div>
-        <!-- Item 2 -->
-        <div class="org-card">
-          <i class="fa-solid fa-industry org-icon"></i>
-          <div class="org-info">
-            <h4>BAT Bangladesh</h4>
-            <p>IWS Maintenance & Process Lead</p>
-          </div>
-        </div>
-        <!-- Item 3 -->
-        <div class="org-card">
-          <i class="fa-solid fa-graduation-cap org-icon"></i>
-          <div class="org-info">
-            <h4>BRAC University</h4>
-            <p>BSc Computer Science & Eng.</p>
-          </div>
-        </div>
-        <!-- Item 4 -->
-        <div class="org-card">
-          <i class="fa-solid fa-rocket org-icon"></i>
-          <div class="org-info">
-            <h4>Instantkaj.com</h4>
-            <p>Founder & Operations</p>
-          </div>
-        </div>
-        <!-- Item 5 -->
-        <div class="org-card">
-          <i class="fa-solid fa-beer-mug-empty org-icon"></i>
-          <div class="org-info">
-            <h4>V-Dala & Värmlands</h4>
-            <p>Hospitality Operations</p>
-          </div>
-        </div>
-        <!-- Duplicate Set for Seamless Infinity Scrolling -->
-        <div class="org-card">
-          <i class="fa-solid fa-building-columns org-icon"></i>
-          <div class="org-info">
-            <h4>Uppsala University</h4>
-            <p>MSc Industrial Management</p>
-          </div>
-        </div>
-        <div class="org-card">
-          <i class="fa-solid fa-industry org-icon"></i>
-          <div class="org-info">
-            <h4>BAT Bangladesh</h4>
-            <p>IWS Maintenance & Process Lead</p>
-          </div>
-        </div>
-        <div class="org-card">
-          <i class="fa-solid fa-graduation-cap org-icon"></i>
-          <div class="org-info">
-            <h4>BRAC University</h4>
-            <p>BSc Computer Science & Eng.</p>
-          </div>
-        </div>
-        <div class="org-card">
-          <i class="fa-solid fa-rocket org-icon"></i>
-          <div class="org-info">
-            <h4>Instantkaj.com</h4>
-            <p>Founder & Operations</p>
-          </div>
-        </div>
-        <div class="org-card">
-          <i class="fa-solid fa-beer-mug-empty org-icon"></i>
-          <div class="org-info">
-            <h4>V-Dala & Värmlands</h4>
-            <p>Hospitality Operations</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Skills Cloud Grid -->
-    <div class="skills-section">
-      <div class="section-header">
-        <i class="fa-solid fa-bolt gradient-text"></i> Core Proficiencies & Technologies
-      </div>
-      <div class="skills-grid">
-        <div class="skill-category-card">
-          <div class="skill-category-title">
-            <i class="fa-solid fa-gears"></i> Industrial & Operations
-          </div>
-          <div class="pill-cloud">
-            <span class="skill-pill">IWS (Integrated Work System)</span>
-            <span class="skill-pill">CIL / CL / DH DMS</span>
-            <span class="skill-pill">Preventive Maintenance</span>
-            <span class="skill-pill">Kaizen & 6W2H Loss Elimination</span>
-            <span class="skill-pill">Contractor Auditing</span>
-            <span class="skill-pill">AWS Certification</span>
-          </div>
-        </div>
-
-        <div class="skill-category-card">
-          <div class="skill-category-title">
-            <i class="fa-solid fa-code"></i> Tech & Digital Automation
-          </div>
-          <div class="pill-cloud">
-            <span class="skill-pill"><i class="fa-brands fa-python"></i> Python</span>
-            <span class="skill-pill">Microsoft Power Apps</span>
-            <span class="skill-pill">Power Automate & BI</span>
-            <span class="skill-pill">Database & Algorithms</span>
-            <span class="skill-pill">Video & Graphics Editing</span>
-            <span class="skill-pill">Advanced Excel</span>
-          </div>
-        </div>
-
-        <div class="skill-category-card">
-          <div class="skill-category-title">
-            <i class="fa-solid fa-users"></i> Leadership & Management
-          </div>
-          <div class="pill-cloud">
-            <span class="skill-pill">Cross-Functional Team Leadership</span>
-            <span class="skill-pill">35+ Member Technical Management</span>
-            <span class="skill-pill">Negotiation & Conflict Resolution</span>
-            <span class="skill-pill">Entrepreneurial Strategy (TAM/SAM)</span>
-            <span class="skill-pill">Bilingual & Adaptable</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <!-- ==================== 2. DETAILED EXPERIENCES PAGE ==================== -->
-  <main id="experiences" class="page-section">
-    <div class="section-header">
-      <i class="fa-solid fa-timeline gradient-text"></i> Career Milestones & Technical Leadership
-    </div>
-
-    <div class="experience-list">
-      <!-- BAT - Maintenance Lead -->
-      <div class="exp-card">
-        <div class="exp-header">
-          <div>
-            <div class="exp-role">IWS Maintenance Lead</div>
-            <div class="exp-company">British American Tobacco (BAT) &bull; Ashulia, Bangladesh</div>
-          </div>
-          <div class="exp-timeline">01/2026 - 08/2026</div>
-        </div>
-        <ul class="exp-bullets">
-          <li>Spearheaded factory-to-factory machinery relocation, securing rapid ramp-ups to high MTBF and target OEE levels.</li>
-          <li>Directed 35+ technical specialists in executing major machine overhauls, earning an organizational award for operational excellence.</li>
-          <li>Independently engineered and launched <strong>"Spare-sync"</strong>—a custom app for spare parts cannibalization tracking and automated dispatches.</li>
-        </ul>
-        <button class="interactive-btn" onclick="openDetails('Spare-sync App & Relocation Project', 'During my role as IWS Maintenance Lead, I engineered the Spare-sync PowerApp to eliminate manual inventory lags in spare parts cannibalization. In addition, I successfully led the relocation of core manufacturing lines between facilities under tight deadlines while safeguarding equipment reliability.')">
-          <i class="fa-solid fa-circle-info"></i> View Deep Dive & Learnings
-        </button>
-      </div>
-
-      <!-- BAT - Process Lead -->
-      <div class="exp-card">
-        <div class="exp-header">
-          <div>
-            <div class="exp-role">IWS Process Lead</div>
-            <div class="exp-company">British American Tobacco (BAT) &bull; Dhaka, Bangladesh</div>
-          </div>
-          <div class="exp-timeline">06/2024 - 12/2025</div>
-        </div>
-        <ul class="exp-bullets">
-          <li>Global pioneer in incorporating Kaymich technology onto Protos 90ER equipment across BAT manufacturing units.</li>
-          <li>Implemented IWS loss elimination methodologies (6W2H, IPS, Daily Management Systems) to boost continuous throughput.</li>
-          <li>Headed the change management committee to eliminate line bottlenecks through structured Kaizen initiatives.</li>
-        </ul>
-        <button class="interactive-btn" onclick="openDetails('Kaymich Tech Incorporation', 'This milestone project marked the first global deployment of Kaymich glue-detection technology on high-speed Protos 90ER maker units. I managed vendor technical alignment, sensor calibrations, and operator upskilling.')">
-          <i class="fa-solid fa-circle-info"></i> View Technical Specs
-        </button>
-      </div>
-
-      <!-- BAT - Sustainability Officer -->
-      <div class="exp-card">
-        <div class="exp-header">
-          <div>
-            <div class="exp-role">Sustainability Officer</div>
-            <div class="exp-company">British American Tobacco (BAT) &bull; Dhaka, Bangladesh</div>
-          </div>
-          <div class="exp-timeline">01/2022 - 05/2024</div>
-        </div>
-        <ul class="exp-bullets">
-          <li>Delivered a <strong>3.2 MW solar infrastructure project</strong>, slashing factory carbon emissions by 35% and feeding surplus power back to the grid.</li>
-          <li>Spearheaded Alliance for Water Stewardship (AWS) standards, attaining a 32% industrial water recycling rate via ETP, STP, and RO purification.</li>
-          <li>Deployed <strong>"Innometrics"</strong> to comprehensively digitize contractor audits and daily safety permits.</li>
-        </ul>
-        <button class="interactive-btn" onclick="openDetails('3.2 MW Solar & AWS Water Project', 'Managed the end-to-end solar grid installation including rooftop structural approvals, high-voltage inverters, and national grid synchronization. Maintained strict compliance under international AWS water preservation standards.')">
-          <i class="fa-solid fa-circle-info"></i> View Impact Report
-        </button>
-      </div>
-
-      <!-- Instantkaj Founder -->
-      <div class="exp-card">
-        <div class="exp-header">
-          <div>
-            <div class="exp-role">Founder</div>
-            <div class="exp-company">Instantkaj.com &bull; Dhaka, Bangladesh</div>
-          </div>
-          <div class="exp-timeline">10/2020 - 03/2022</div>
-        </div>
-        <ul class="exp-bullets">
-          <li>Bootstrapped and scaled a multi-sided freelance marketplace connecting 800+ freelancers with 120+ vetted employers.</li>
-          <li>Managed financial projections, market sizing (TAM/SAM/SOM), and product growth cycles through agile development.</li>
-        </ul>
-        <button class="interactive-btn" onclick="openDetails('Startup Journey: Instantkaj', 'As a founder, I led customer discovery, built early UI wireframes, and pitched to regional startup accelerators while maintaining a 60% client re-engagement rate.')">
-          <i class="fa-solid fa-circle-info"></i> View Founder Notes
-        </button>
-      </div>
-
-      <!-- Uppsala Student Nations -->
-      <div class="exp-card">
-        <div class="exp-header">
-          <div>
-            <div class="exp-role">Hospitality & Service Team Member</div>
-            <div class="exp-company">V-Dala Nation & Värmlands Nation &bull; Uppsala, Sweden</div>
-          </div>
-          <div class="exp-timeline">09/2026 - Present</div>
-        </div>
-        <ul class="exp-bullets">
-          <li>Delivering high-energy front-of-house operations, bar, and wardrobe support for large-scale university gasques and formal banquets.</li>
-          <li>Thriving in multicultural, bilingual Swedish environments with quick adaptability and poise under intense rush periods.</li>
-        </ul>
-      </div>
-    </div>
-  </main>
-
-  <!-- ==================== 3. CONTACT & CONNECT PAGE ==================== -->
-  <main id="contact" class="page-section">
-    <div class="section-header">
-      <i class="fa-solid fa-envelope-open-text gradient-text"></i> Connect & Instant Messaging
-    </div>
-
-    <div class="contact-grid">
-      <!-- Media Choices -->
-      <div class="contact-channels">
-        <!-- Direct WhatsApp Trigger -->
-        <a href="https://wa.me/46769664023?text=Hi%20Rawha,%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect!" target="_blank" class="channel-box whatsapp-style">
-          <div class="channel-icon">
-            <i class="fa-brands fa-whatsapp"></i>
-          </div>
-          <div>
-            <h4>Message on WhatsApp</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">(+46) 769664023 &bull; Instant Chat</p>
-          </div>
-        </a>
-
-        <!-- Direct Email -->
-        <a href="mailto:rawhamikdadchowdhury@gmail.com" class="channel-box email-style">
-          <div class="channel-icon">
-            <i class="fa-regular fa-envelope"></i>
-          </div>
-          <div>
-            <h4>Direct Email</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">rawhamikdadchowdhury@gmail.com</p>
-          </div>
-        </a>
-
-        <!-- LinkedIn -->
-        <a href="https://www.linkedin.com" target="_blank" class="channel-box linkedin-style">
-          <div class="channel-icon">
-            <i class="fa-brands fa-linkedin-in"></i>
-          </div>
-          <div>
-            <h4>Professional Network</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">Connect with me on LinkedIn</p>
-          </div>
-        </a>
-
-        <!-- Location Badge -->
-        <div style="padding: 1.5rem; background: var(--card-bg); border-radius: 14px; border: 1px solid var(--card-border);">
-          <div style="color: var(--accent-green); font-weight: 600; margin-bottom: 0.4rem;">
-            <i class="fa-solid fa-map-pin"></i> Current Residence
-          </div>
-          <p style="font-size: 0.9rem; color: var(--text-muted);">
-            Sernanders väg 1, Flogsta<br>75261 Uppsala, Sweden
-          </p>
-        </div>
-      </div>
-
-      <!-- Interactive Form: Creates Mailto or WhatsApp payload -->
-      <div class="form-container">
-        <h3 style="margin-bottom: 1.2rem; font-family: 'Space Grotesk', sans-serif;">Send a Direct Message</h3>
-        <form id="contactForm" onsubmit="handleFormSubmit(event)">
-          <div class="form-group">
-            <label for="name">Your Name</label>
-            <input type="text" id="name" class="form-input" placeholder="e.g. Johan Andersson" required>
-          </div>
-          <div class="form-group">
-            <label for="subject">Subject / Purpose</label>
-            <input type="text" id="subject" class="form-input" placeholder="Collaboration, Job Opportunity, etc." required>
-          </div>
-          <div class="form-group">
-            <label for="channel">Select Preferred Contact Delivery</label>
-            <select id="channel" class="form-input">
-              <option value="email">Send via Email (Default Mail App)</option>
-              <option value="whatsapp">Send via WhatsApp directly</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" rows="4" class="form-textarea" placeholder="Write your note or query here..." required></textarea>
-          </div>
-          <button type="submit" class="send-btn">
-            <i class="fa-solid fa-paper-plane"></i> Transmit Message
-          </button>
-        </form>
-      </div>
-    </div>
-  </main>
-
-  <!-- Interactive Modal Dialog -->
-  <div id="projectModal" class="modal">
-    <div class="modal-content">
-      <button class="close-modal" onclick="closeModal()">&times;</button>
-      <h3 id="modalTitle" style="color: var(--accent-cyan); margin-bottom: 1rem; font-family: 'Space Grotesk'; font-size: 1.5rem;"></h3>
-      <p id="modalBody" style="color: #cbd5e1; line-height: 1.7; font-size: 1rem;"></p>
-      <div style="margin-top: 1.5rem; text-align: right;">
-        <button class="interactive-btn" onclick="closeModal()">Close</button>
-      </div>
+<section class="stop right violet" id="club" data-stop="club">
+  <div class="copy">
+    <h2>It began with leading a university student association</h2>
+    <p class="role">Vice President, BRAC University Computer Club, 2020 to 2021</p>
+    <ul class="facts"><li><b class="big">500</b><span>members</span></li><li><b class="big">22</b><span>people on my board</span></li><li><b class="big">26</b><span>events, 6 national</span></li></ul>
+    <blockquote class="view">Talent rarely needs a boss. It needs someone who listens, speaks clearly and gets everyone moving the same way. I learned that here.</blockquote>
+    <ul class="tags" aria-label="What I learned"><li>Communication</li><li>Negotiation</li><li>Leading talented people</li></ul>
+    <div class="game" data-game="club">
+      <p class="task"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Can you find me in the crowd?</span><em>Your turn</em></p>
+      <p class="say" role="status"></p>
+      <button class="play" data-act="club" hidden></button>
     </div>
   </div>
+</section>
 
-  <script>
-    // Tab switching engine
-    function switchPage(pageId) {
-      document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-      
-      const targetPage = document.getElementById(pageId);
-      if (targetPage) targetPage.classList.add('active');
+<section class="stop teal" id="software" data-stop="software">
+  <div class="copy">
+    <h2>I learned to build with code</h2>
+    <p class="role">Software Engineer, No Borders IT, October 2020 to December 2021</p>
+    <ul class="facts"><li><b class="big">~2 years</b><span>as an engineer and freelancer</span></li><li><b class="big">3</b><span>languages: Python, Java, JavaScript</span></li></ul>
+    <blockquote class="view">I am not the best programmer in the room, and I do not need to be. I understand how a program thinks, I learn fast, and I stay with a problem until it has a solution.</blockquote>
+    <ul class="tags" aria-label="What I learned"><li>Fast learner</li><li>Logical thinking</li><li>Finding solutions</li></ul>
+    <div class="game" data-game="software">
+      <p class="task"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Can you crack the code?</span><em>Your turn</em></p>
+      <code hidden></code>
+      <div class="picks" role="group" aria-label="Languages"></div>
+      <p class="say" role="status"></p>
+      <button class="play" data-act="software" hidden></button>
+    </div>
+  </div>
+</section>
 
-      const activeBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => b.getAttribute('onclick').includes(pageId));
-      if (activeBtn) activeBtn.classList.add('active');
+<section class="stop right coral" id="startup" data-stop="startup">
+  <div class="copy">
+    <h2>I built a business from scratch</h2>
+    <p class="role">Founder, Instantkaj.com, 2020 to 2022</p>
+    <ul class="facts"><li><b class="big">60%</b><span>customer retention</span></li><li><b class="big">800</b><span>professionals</span></li><li><b class="big">120</b><span>employers</span></li></ul>
+    <blockquote class="view">An idea costs nothing. Building it, running it and guarding its reputation every single day is what made me patient, and responsible.</blockquote>
+    <ul class="tags" aria-label="What I learned"><li>Startup ecosystem</li><li>Building from zero</li><li>Patience and hard work</li><li>Reputation</li></ul>
+    <div class="game" data-game="startup">
+      <p class="task"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Who gets the job?</span><em>Your turn</em></p>
+      <div class="picks" role="group" aria-label="People"></div>
+      <p class="say" role="status"></p>
+      <button class="play" data-act="startup" hidden></button>
+    </div>
+  </div>
+</section>
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+<section class="stop green" id="safety" data-stop="safety">
+  <div class="copy">
+    <h2>Then I walked into a factory</h2>
+    <p class="role">Sustainability Officer, BAT Bangladesh, 2022 to 2024</p>
+    <ul class="facts"><li><b class="big">3.2 MW</b><span>solar project led</span></li><li><b class="big">35%</b><span>lower CO<sub>2</sub> emissions</span></li><li><b class="big">32%</b><span>water recycling</span></li></ul>
+    <blockquote class="view">A rule on a wall protects nobody. People follow what they understand, so I learned to explain the reason first and the rule second.</blockquote>
+    <ul class="tags" aria-label="What I learned"><li>Safety culture</li><li>Risk assessment</li><li>Sustainability</li></ul>
+    <div class="game" data-game="safety">
+      <p class="task"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Can you power the factory?</span><em>Your turn</em></p>
+      <input type="range" min="0" max="100" value="0" data-range="safety" aria-label="Move the sun from morning to evening">
+      <p class="say" role="status"></p>
+      <button class="play" data-act="safety" hidden></button>
+    </div>
+  </div>
+</section>
 
-    // Modal popup system
-    function openDetails(title, text) {
-      document.getElementById('modalTitle').innerText = title;
-      document.getElementById('modalBody').innerText = text;
-      document.getElementById('projectModal').style.display = 'flex';
-    }
+<section class="stop right blue" id="operations" data-stop="operations">
+  <div class="copy">
+    <h2>I took charge of the flow</h2>
+    <p class="role">IWS Process Lead, BAT Bangladesh, 2024 to 2025</p>
+    <ul class="facts"><li><b class="big">IWS</b><span>brought into production and warehousing</span></li><li><b class="big">100+</b><span>people on a shift</span></li></ul>
+    <blockquote class="view">A production line does not wait for the perfect answer. I learned to stay calm, trust the team and decide while the clock is running.</blockquote>
+    <ul class="tags" aria-label="What I learned"><li>Shift management</li><li>Team leadership</li><li>Decisions under pressure</li></ul>
+    <div class="game" data-game="operations">
+      <p class="task"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Can you fill every shelf?</span><em>Your turn</em></p>
+      <p class="say" role="status"></p>
+      <button class="play" data-act="operations" hidden></button>
+    </div>
+  </div>
+</section>
 
-    function closeModal() {
-      document.getElementById('projectModal').style.display = 'none';
-    }
+<section class="stop violet" id="maintenance" data-stop="maintenance">
+  <div class="copy">
+    <h2>I made good machines better</h2>
+    <p class="role">IWS Maintenance Lead, BAT Bangladesh, 2026</p>
+    <ul class="facts"><li><b class="big" data-from=68>68 to 75%</b><span>OEE</span></li><li><b class="big">+8 min</b><span>MTBF</span></li><li><b class="big">35+</b><span>in my technical team</span></li></ul>
+    <blockquote class="view">A machine always tells you what is wrong, just not in words. I learned to read its movement, its wear and what every spare part really costs.</blockquote>
+    <ul class="tags" aria-label="What I learned"><li>Machine dynamics</li><li>Autonomous maintenance</li><li>Spare optimization</li><li>Inventory</li><li>Cost optimization</li></ul>
+    <div class="game" data-game="maintenance">
+      <p class="task"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Can you fix this machine?</span><em>Your turn</em></p>
+      <p class="say" role="status"></p>
+      <button class="play" data-act="maintenance" hidden></button>
+    </div>
+  </div>
+</section>
 
-    // Contact Form submission handler
-    function handleFormSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('name').value;
-      const subject = document.getElementById('subject').value;
-      const channel = document.getElementById('channel').value;
-      const message = document.getElementById('message').value;
+<section class="stop right coral" id="relocation" data-stop="relocation">
+  <div class="copy">
+    <h2>I moved a whole cell to build a new factory</h2>
+    <p class="role">IWS Maintenance Lead and Relocation Project Manager for Cell 5, BAT Bangladesh, 2026</p>
+    <ul class="facts"><li><b class="big">6</b><span>modules relocated</span></li><li><b class="big">On target</b><span>production volumes</span></li></ul>
+    <blockquote class="view">Moving the machine is the easy part. The real work is everything around it: the plan, the tools, the people and the first day of production.</blockquote>
+    <ul class="tags" aria-label="What I learned"><li>Project management</li><li>Planning</li><li>Production ramp-up</li></ul>
+    <div class="game" data-game="relocation">
+      <p class="task"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Can you make them all fit?</span><em>Your turn</em></p>
+      <p class="say" role="status"></p>
+      <button class="play" data-act="relocation" hidden></button>
+    </div>
+  </div>
+</section>
 
-      if (channel === 'whatsapp') {
-        const textPayload = encodeURIComponent(`Hi Rawha, my name is ${name}. Subject: ${subject}. Message: ${message}`);
-        window.open(`https://wa.me/46769664023?text=${textPayload}`, '_blank');
-      } else {
-        const mailtoUrl = `mailto:rawhamikdadchowdhury@gmail.com?subject=${encodeURIComponent(subject + ' - from ' + name)}&body=${encodeURIComponent(message + '\n\nSender: ' + name)}`;
-        window.location.href = mailtoUrl;
-      }
-    }
-  </script>
+<section class="stop teal" id="uppsala" data-stop="uppsala">
+  <div class="copy">
+    <h2>Now I am in Uppsala</h2>
+    <p class="role">MSc student, Industrial Analytics, 2026 to 2028</p>
+    <p>I am adding <b>AI and data analytics</b> to what I learned on the factory floor. One course project was a <b>Q-learning model</b> for inventory ordering, coded with AI assistance.</p>
+    <blockquote class="view">I have solved problems after they happened. I came here to learn how to see them coming.</blockquote>
+    <ul class="tags" aria-label="What I learned"><li>Industrial analytics</li><li>AI</li><li>A new country</li></ul>
+    <div class="game" data-game="uppsala">
+      <p class="task"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Change the weather</span><em>Your turn</em></p>
+      <div class="picks" role="group" aria-label="Weather"></div>
+      <p class="say" role="status"></p>
+      <button class="play" data-act="uppsala" hidden></button>
+    </div>
+  </div>
+</section>
+
+<!-- THE RECORD: opaque, so the 3D pauses here -->
+<section class="record" id="record" data-covers>
+  <div class="wrap">
+    <h2>What came of it</h2>
+    <p class="intro">Results from five areas of work: in the factory, at my startup and at university.</p>
+    <!-- RESULTS: one section per theme, with its own colour class. Each card is a dt (label) and a dd (small picture and number).
+         The gauges are drawn to scale: change them when you change a number. -->
+    <div class="results">
+      <section class="green">
+        <div class="theme"><svg class="i" aria-hidden="true"><use href="#i-leaf"/></svg><h3>Sustainability</h3><p>As Sustainability Officer</p></div>
+        <dl><div><dt>solar installation led</dt><dd><svg class="unit" preserveAspectRatio="xMinYMid" viewBox="0 0 160 56" aria-hidden="true"><path pathLength="1" class="ln " style="--i:0" d="M14 50l16-28h62l-10 28zM35 50l12-28M57 50l12-28M21 36h65"/><path pathLength="1" class="ln " style="--i:4" d="M112 18a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/><path pathLength="1" class="ln " style="--i:7" d="M121 3v-3M121 36v-3M136 18h3M103 18h3M131.6 7.4l2-2M108.400 30.600l2-2M131.600 28.600l2 2M108.400 5.400l2 2"/></svg><span class="big">3.2 MW</span></dd></div><div><dt>lower factory CO<sub>2</sub> emissions</dt><dd><svg class="unit" preserveAspectRatio="xMinYMid" viewBox="0 0 160 56" aria-hidden="true"><circle cx="28" cy="28" r="23" class="ring0"/><circle cx="28" cy="28" r="23" class="ring1" pathLength="100" stroke-dasharray="35 100" transform="rotate(-90 28 28)"/><path pathLength="1" class="ln " style="--i:5" d="M28 17v21M20 31l8 8 8-8"/></svg><span class="big">35%</span></dd></div><div><dt>water recycling rate reached</dt><dd><svg class="unit" preserveAspectRatio="xMinYMid" viewBox="0 0 160 56" aria-hidden="true"><circle cx="28" cy="28" r="23" class="ring0"/><circle cx="28" cy="28" r="23" class="ring1" pathLength="100" stroke-dasharray="32 100" transform="rotate(-90 28 28)"/><path pathLength="1" class="ln " style="--i:4" d="M28 15c5 7 9 11 9 16a9 9 0 0 1-18 0c0-5 4-9 9-16z"/></svg><span class="big">32%</span></dd></div><div><dt>Alliance for Water Stewardship certification project directed</dt><dd><svg class="unit" preserveAspectRatio="xMinYMid" viewBox="0 0 160 56" aria-hidden="true"><path pathLength="1" class="ln " style="--i:0" d="M28 4c10 13 17 21 17 30a17 17 0 0 1-34 0c0-9 7-17 17-30z"/><path pathLength="1" class="ln " style="--i:5" d="M20 34l6 6 11-12"/><path pathLength="1" class="ln q" style="--i:7" d="M58 34c5-4 10-4 15 0s10 4 15 0 10-4 15 0M58 44c5-4 10-4 15 0s10 4 15 0 10-4 15 0"/></svg><span class="big">AWS</span></dd></div></dl>
+      </section>
+      <section class="blue">
+        <div class="theme"><svg class="i" aria-hidden="true"><use href="#i-factory"/></svg><h3>Manufacturing</h3><p>As IWS Maintenance Lead</p></div>
+        <dl><div><dt>OEE, before and after I took the role</dt><dd><svg class="unit" preserveAspectRatio="xMinYMid" viewBox="0 0 160 56" aria-hidden="true"><path class="ring0" d="M6.0 46.0A38 38 0 0 1 82.0 46.0"/><path class="ring1 grow" d="M64.4 13.9A38 38 0 0 1 70.9 19.1"/><path pathLength="1" class="ln " style="--i:4" d="M44 46L64.5 25.5"/><path pathLength="1" class="ln " style="--i:4" d="M38 46h12"/></svg><span class="big" data-from="68">68 to 75%</span></dd></div><div><dt>MTBF in regular operations</dt><dd><svg class="unit" preserveAspectRatio="xMinYMid" viewBox="0 0 160 56" aria-hidden="true"><circle cx="28" cy="28" r="23" class="ring0"/><circle cx="28" cy="28" r="23" class="ring1" pathLength="100" stroke-dasharray="13.333333333333334 100" transform="rotate(-90 28 28)"/><path pathLength="1" class="ln " style="--i:5" d="M28 14v14h10"/></svg><span class="big">+8 min</span></dd></div><div><dt>modules of Cell 5 relocated between factories</dt><dd><svg class="unit" preserveAspectRatio="xMinYMid" viewBox="0 0 160 56" aria-hidden="true"><path pathLength="1" class="ln " style="--i:0" d="M1 22l11-6 11 6v14l-11 6-11-6zM1 22l11 6 11-6M12 28v14"/><path pathLength="1" class="ln " style="--i:1" d="M27 22l11-6 11 6v14l-11 6-11-6zM27 22l11 6 11-6M38 28v14"/><path pathLength="1" class="ln " style="--i:2" d="M53 22l11-6 11 6v14l-11 6-11-6zM53 22l11 6 11-6M64 28v14"/><path pathLength="1" class="ln " style="--i:3" d="M79 22l11-6 11 6v14l-11 6-11-6zM79 22l11 6 11-6M90 28v14"/><path pathLength="1" class="ln " style="--i:4" d="M105 22l11-6 11 6v14l-11 6-11-6zM105 22l11 6 11-6M116 28v14"/><path pathLength="1" class="ln " style="--i:5" d="M131 22l11-6 11 6v14l-11 6-11-6zM131 22l11 6 11-6M142 28v14"/></svg><span class="big">6</span></dd></div><div><dt>saved by our team of five with localized spares</dt><dd><svg class="unit" preserveAspectRatio="xMinYMid" viewBox="0 0 160 56" aria-hidden="true"><path pathLength="1" class="ln " style="--i:0" d="M2 46a13 4.5 0 0 0 26 0v-6a13 4.5 0 0 0-26 0zM2 40a13 4.5 0 0 0 26 0"/><path pathLength="1" class="ln " style="--i:1" d="M2 39a13 4.5 0 0 0 26 0v-6a13 4.5 0 0 0-26 0zM2 33a13 4.5 0 0 0 26 0"/><path pathLength="1" class="ln " style="--i:2" d="M36 46a13 4.5 0 0 0 26 0v-6a13 4.5 0 0 0-26 0zM36 40a13 4.5 0 0 0 26 0"/><path pathLength="1" class="ln " style="--i:3" d="M36 39a13 4.5 0 0 0 26 0v-6a13 4.5 0 0 0-26 0zM36 33a13 4.5 0 0 0 26 0"/><path pathLength="1" class="ln " style="--i:4" d="M36 32a13 4.5 0 0 0 26 0v-6a13 4.5 0 0 0-26 0zM36 26a13 4.5 0 0 0 26 0"/><path pathLength="1" class="ln " style="--i:5" d="M70 46a13 4.5 0 0 0 26 0v-6a13 4.5 0 0 0-26 0zM70 40a13 4.5 0 0 0 26 0"/><path pathLength="1" class="ln " style="--i:6" d="M70 39a13 4.5 0 0 0 26 0v-6a13 4.5 0 0 0-26 0zM70 33a13 4.5 0 0 0 26 0"/><path pathLength="1" class="ln " style="--i:7" d="M70 32a13 4.5 0 0 0 26 0v-6a13 4.5 0 0 0-26 0zM70 26a13 4.5 0 0 0 26 0"/><path pathLength="1" class="ln " style="--i:8" d="M70 25a13 4.5 0 0 0 26 0v-6a13 4.5 0 0 0-26 0zM70 19a13 4.5 0 0 0 26 0"/><path pathLength="1" class="ln " style="--i:9" d="M70 18a13 4.5 0 0 0 26 0v-6a13 4.5 0 0 0-26 0zM70 12a13 4.5 0 0 0 26 0"/></svg><span class="big">GBP 102K</span></dd></div><div class=wide><dt>Spare-sync, the app I designed and deployed for spare parts <b>Process simplification, automation integration and compliance</b></dt><dd><svg class="unit" preserveAspectRatio="xMinYMid" viewBox="0 0 160 56" aria-hidden="true"><path pathLength="1" class="ln " style="--i:0" d="M2 6h66v38h-66zM26 52h18M35 44v8"/><path pathLength="1" class="ln q" style="--i:4" d="M12 17h24M12 25h24M12 33h15"/><path pathLength="1" class="ln " style="--i:7" d="M46 24l5 6 9-12"/><path pathLength="1" class="ln q" style="--i:6" d="M100 4l9 16M126 4l-9 16"/><path pathLength="1" class="ln " style="--i:8" d="M99 34a14 14 0 1 0 28 0a14 14 0 1 0-28 0"/><path pathLength="1" class="ln " style="--i:11" d="M107 34l5 5 8-9"/></svg><span class="big">Impact Award Gold</span></dd></div></dl>
+      </section>
+      <section class="coral">
+        <div class="theme"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg><h3>Safety</h3><p>As Sustainability Officer</p></div>
+        <dl><div><dt>safety systems for a new factory: protocols, risk assessments and work permits</dt><dd><svg class="unit" preserveAspectRatio="xMinYMid" viewBox="0 0 160 56" aria-hidden="true"><path pathLength="1" class="ln q" style="--i:0" d="M1 8h20l8 8v32h-28zM21 8v8h8"/><path pathLength="1" class="ln " style="--i:3" d="M8 32l5 6 9-12"/><path pathLength="1" class="ln q" style="--i:2" d="M41 8h20l8 8v32h-28zM61 8v8h8"/><path pathLength="1" class="ln " style="--i:5" d="M48 32l5 6 9-12"/><path pathLength="1" class="ln q" style="--i:4" d="M81 8h20l8 8v32h-28zM101 8v8h8"/><path pathLength="1" class="ln " style="--i:7" d="M88 32l5 6 9-12"/></svg><span class="big">3</span></dd></div><div><dt>waste management system put in place</dt><dd><svg class="unit" preserveAspectRatio="xMinYMid" viewBox="0 0 160 56" aria-hidden="true"><g transform="rotate(0 28 28)"><path pathLength="1" class="ln " style="--i:0" d="M11 18a20 20 0 0 1 30-5M41 4v9h-9"/></g><g transform="rotate(120 28 28)"><path pathLength="1" class="ln " style="--i:4" d="M11 18a20 20 0 0 1 30-5M41 4v9h-9"/></g><g transform="rotate(240 28 28)"><path pathLength="1" class="ln " style="--i:8" d="M11 18a20 20 0 0 1 30-5M41 4v9h-9"/></g></svg><span class="big" data-from="3">3R</span></dd></div><div><dt>process optimization and digitalization of contractor management across BAT Bangladesh</dt><dd><svg class="unit" preserveAspectRatio="xMinYMid" viewBox="0 0 160 56" aria-hidden="true"><path pathLength="1" class="ln q" style="--i:0" d="M2 8h20l8 8v34h-28zM22 8v8h8M9 26h14M9 33h14M9 40h9"/><path pathLength="1" class="ln " style="--i:4" d="M42 29h22M57 22l7 7-7 7"/><path pathLength="1" class="ln " style="--i:6" d="M78 8h64v34h-64zM102 50h16M110 42v8"/><path pathLength="1" class="ln " style="--i:10" d="M100 25l7 7 14-15"/></svg><span class="big">Innometrics</span></dd></div></dl>
+      </section>
+      <section class="teal">
+        <div class="theme"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg><h3>Startup</h3><p>As founder of Instantkaj</p></div>
+        <div class="venture"><h4>From a bare idea to a working business</h4><p>I founded Instantkaj and took it through every stage of an early startup.</p><ol><li style="--n:0"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><b>Validate the problem</b><span>Market research and sizing (TAM, SAM, SOM), and the business model</span></li><li style="--n:1"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg><b>Launch an MVP</b><span>A first working marketplace, to test the idea with real users</span></li><li style="--n:2"><svg class="i" aria-hidden="true"><use href="#i-refresh-cw"/></svg><b>Listen and improve</b><span>Customer reviews fed product development, up to the final product</span></li><li style="--n:3"><svg class="i" aria-hidden="true"><use href="#i-chart-line"/></svg><b>Go to market</b><span>GTM strategy, digital marketing and customer acquisition</span></li><li style="--n:4"><svg class="i" aria-hidden="true"><use href="#i-presentation"/></svg><b>Gain traction</b><span>60% retention, investor pitches and recognition from outside</span></li></ol></div>
+      </section>
+      <section class="violet">
+        <div class="theme"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><h3>Leadership</h3><p>From campus to the shop floor</p></div>
+        <dl><div><dt>people led on a shift: operators, contractors and workers</dt><dd><svg class="unit" preserveAspectRatio="xMinYMid" viewBox="0 0 160 56" aria-hidden="true"><path pathLength="1" class="ln " style="--i:0" d="M10 42a26 28 0 0 1 52 0"/><path pathLength="1" class="ln " style="--i:3" d="M3 42h66v8h-66z"/><path pathLength="1" class="ln " style="--i:5" d="M29 30v-22h14v22"/><path pathLength="1" class="ln q" style="--i:7" d="M84 14h40M84 28h56M84 42h30"/></svg><span class="big">100+</span></dd></div><div><dt>people in the technical team I directed at BAT</dt><dd><svg class="unit" preserveAspectRatio="xMinYMid" viewBox="0 0 160 56" aria-hidden="true"><path pathLength="1" class="ln " style="--i:0" d="M66 2h24v12h-24z"/><path pathLength="1" class="ln q" style="--i:3" d="M78 14v8M18 30v-8h120v8M78 22v8"/><path pathLength="1" class="ln " style="--i:5" d="M6 30h24v10h-24z"/><path pathLength="1" class="ln " style="--i:6" d="M66 30h24v10h-24z"/><path pathLength="1" class="ln " style="--i:7" d="M126 30h24v10h-24z"/><path pathLength="1" class="ln q" style="--i:9" d="M18 40v5M8 52v-7h20v7"/><path pathLength="1" class="ln q" style="--i:10" d="M78 40v5M68 52v-7h20v7"/><path pathLength="1" class="ln q" style="--i:11" d="M138 40v5M128 52v-7h20v7"/></svg><span class="big">35+</span></dd></div><div><dt>members in the student community I led</dt><dd><svg class="unit" preserveAspectRatio="xMinYMid" viewBox="0 0 160 56" aria-hidden="true"><path pathLength="1" class="ln " style="--i:0" d="M44 52a16 13.8 0 0 1 32 0"/><path pathLength="1" class="ln q" style="--i:2" d="M35 52a25 21.5 0 0 1 50 0"/><path pathLength="1" class="ln " style="--i:4" d="M26 52a34 29.2 0 0 1 68 0"/><path pathLength="1" class="ln q" style="--i:6" d="M17 52a43 37.0 0 0 1 86 0"/><path pathLength="1" class="ln " style="--i:8" d="M8 52a52 44.7 0 0 1 104 0"/><path pathLength="1" class="ln " style="--i:10" d="M52 52h16v-7h-16z"/></svg><span class="big">500</span></dd></div><div><dt>student leaders on my executive board</dt><dd><svg class="unit" preserveAspectRatio="xMinYMid" viewBox="0 0 160 56" aria-hidden="true"><path pathLength="1" class="ln " style="--i:0" d="M16 20h118a8 8 0 0 1 0 16h-118a8 8 0 0 1 0-16z"/><path class="seat" style="--i:0" d="M17 11h7M17 45h7"/><path class="seat" style="--i:1" d="M29 11h7M29 45h7"/><path class="seat" style="--i:2" d="M41 11h7M41 45h7"/><path class="seat" style="--i:3" d="M53 11h7M53 45h7"/><path class="seat" style="--i:4" d="M65 11h7M65 45h7"/><path class="seat" style="--i:5" d="M77 11h7M77 45h7"/><path class="seat" style="--i:6" d="M89 11h7M89 45h7"/><path class="seat" style="--i:7" d="M101 11h7M101 45h7"/><path class="seat" style="--i:8" d="M113 11h7M113 45h7"/><path class="seat" style="--i:9" d="M125 11h7M125 45h7"/><path class="seat" style="--i:11" d="M1 24.500v7M149 24.500v7"/></svg><span class="big">22</span></dd></div></dl>
+      </section>
+    </div>
+
+    <!-- PROJECTS: one article each. data-kind holds the categories used by the filter. -->
+    <h2 id="projects">Highlighted projects</h2>
+    <div class="filters" role="group" aria-label="Show projects by category"><button data-filter="all" aria-pressed="true">All <span>9</span></button><button data-filter="manufacturing" aria-pressed="false">Manufacturing <span>4</span></button><button data-filter="sustainability" aria-pressed="false">Sustainability <span>2</span></button><button data-filter="safety" aria-pressed="false">Safety <span>2</span></button><button data-filter="digital" aria-pressed="false">Digital and data <span>3</span></button></div>
+    <div class="projects">
+      <article data-kind="manufacturing digital">
+        <svg class="pic" viewBox="0 0 320 150" aria-hidden="true"><rect class="s" x="48" y="22" width="22" height="30"/><rect class="f rise" style="--i:0" x="51" y="30.0" width="16" height="20.0"/><rect class="s" x="76" y="22" width="22" height="30"/><rect class="f rise" style="--i:1" x="79" y="37.5" width="16" height="12.5"/><rect class="s" x="104" y="22" width="22" height="30"/><rect class="f rise" style="--i:2" x="107" y="27.5" width="16" height="22.5"/><rect class="s" x="132" y="22" width="22" height="30"/><rect class="w rise" style="--i:3" x="135" y="41.2" width="16" height="8.8"/><rect class="s" x="160" y="22" width="22" height="30"/><rect class="f rise" style="--i:4" x="163" y="32.5" width="16" height="17.5"/><rect class="s" x="188" y="22" width="22" height="30"/><rect class="f rise" style="--i:5" x="191" y="35.0" width="16" height="15.0"/><rect class="s" x="216" y="22" width="22" height="30"/><rect class="f rise" style="--i:6" x="219" y="28.8" width="16" height="21.2"/><rect class="s" x="244" y="22" width="22" height="30"/><rect class="f rise" style="--i:7" x="247" y="38.8" width="16" height="11.2"/><rect class="s" x="48" y="60" width="22" height="30"/><rect class="f rise" style="--i:1" x="51" y="69.2" width="16" height="18.8"/><rect class="s" x="76" y="60" width="22" height="30"/><rect class="f rise" style="--i:2" x="79" y="74.2" width="16" height="13.8"/><rect class="s" x="104" y="60" width="22" height="30"/><rect class="f rise" style="--i:3" x="107" y="65.5" width="16" height="22.5"/><rect class="s" x="132" y="60" width="22" height="30"/><rect class="w rise" style="--i:4" x="135" y="78.0" width="16" height="10.0"/><rect class="s" x="160" y="60" width="22" height="30"/><rect class="f rise" style="--i:5" x="163" y="71.8" width="16" height="16.2"/><rect class="s" x="188" y="60" width="22" height="30"/><rect class="f rise" style="--i:6" x="191" y="68.0" width="16" height="20.0"/><rect class="s" x="216" y="60" width="22" height="30"/><rect class="f rise" style="--i:7" x="219" y="75.5" width="16" height="12.5"/><rect class="s" x="244" y="60" width="22" height="30"/><rect class="f rise" style="--i:8" x="247" y="70.5" width="16" height="17.5"/><rect class="s" x="48" y="98" width="22" height="30"/><rect class="w rise" style="--i:2" x="51" y="118.5" width="16" height="7.5"/><rect class="s" x="76" y="98" width="22" height="30"/><rect class="f rise" style="--i:3" x="79" y="104.8" width="16" height="21.2"/><rect class="s" x="104" y="98" width="22" height="30"/><rect class="f rise" style="--i:4" x="107" y="111.0" width="16" height="15.0"/><rect class="s" x="132" y="98" width="22" height="30"/><rect class="f rise" style="--i:5" x="135" y="103.5" width="16" height="22.5"/><rect class="s" x="160" y="98" width="22" height="30"/><rect class="f rise" style="--i:6" x="163" y="114.8" width="16" height="11.2"/><rect class="s" x="188" y="98" width="22" height="30"/><rect class="f rise" style="--i:7" x="191" y="107.2" width="16" height="18.8"/><rect class="s" x="216" y="98" width="22" height="30"/><rect class="f rise" style="--i:8" x="219" y="112.2" width="16" height="13.8"/><rect class="s" x="244" y="98" width="22" height="30"/><rect class="f rise" style="--i:9" x="247" y="106.0" width="16" height="20.0"/></svg>
+        <p class="number"><b class="big">Gold</b> <span>Impact Award, June 2026</span></p>
+        <h3>Spare-sync</h3>
+        <p class="where">IWS Maintenance Lead, BAT</p>
+        <p>An automation integration, process simplification and compliance assurance project: a Power Apps application that I designed and deployed on my own.</p>
+        <details><summary>What I did</summary><ul><li>Tracks inventory, shelf life, machine condition, spare requirements and cannibalization history</li><li>Has authorization and approval built in</li><li>Streamlined the daily dispatch workflow</li></ul></details>
+      </article>
+      <article data-kind="manufacturing">
+        <svg class="pic" viewBox="0 0 320 150" aria-hidden="true"><path class="s" d="M32 132V58l8-20 24 20 8-20 24 20 8-20 24 20V132Z"/><path class="s" d="M202 132V58l8-20 24 20 8-20 24 20 8-20 24 20V132Z"/><rect class="s" x="42" y="76" width="20" height="18"/><rect class="s" x="70" y="76" width="20" height="18"/><rect class="s" x="98" y="76" width="20" height="18"/><rect class="s" x="42" y="102" width="20" height="18"/><rect class="s" x="70" y="102" width="20" height="18"/><rect class="s" x="98" y="102" width="20" height="18"/><rect class="f slide" style="--i:0" x="212" y="76" width="20" height="18"/><rect class="f slide" style="--i:1" x="240" y="76" width="20" height="18"/><rect class="f slide" style="--i:2" x="268" y="76" width="20" height="18"/><rect class="f slide" style="--i:3" x="212" y="102" width="20" height="18"/><rect class="f slide" style="--i:4" x="240" y="102" width="20" height="18"/><rect class="f slide" style="--i:5" x="268" y="102" width="20" height="18"/><path class="s dash" d="M134 100h62"/></svg>
+        <p class="number"><b class="big">Equipment relocation</b> <span>project, with target volumes reached</span></p>
+        <h3>Relocation of Cell 5</h3>
+        <p class="where">IWS Maintenance Lead, BAT</p>
+        <p>As project manager, I moved a set of production modules from one factory to another.</p>
+        <details><summary>What I did</summary><ul><li>Led the move end to end, from tool availability to the production ramp-up</li><li>Kept OEE and MTBF consistent</li></ul></details>
+      </article>
+      <article data-kind="sustainability">
+        <svg class="pic" viewBox="0 0 320 150" aria-hidden="true"><path class="s dash" d="M40 78A122 100 0 0 1 280 78"/><circle class="f sun" cx="226" cy="24" r="9"/><path class="s" d="M52 76h30l-8 24h-30z"/><path class="f pop" style="--i:0" d="M52 76h30l-8 24h-30z"/><path class="s" d="M90 76h30l-8 24h-30z"/><path class="f pop" style="--i:1" d="M90 76h30l-8 24h-30z"/><path class="s" d="M128 76h30l-8 24h-30z"/><path class="f pop" style="--i:2" d="M128 76h30l-8 24h-30z"/><path class="s" d="M166 76h30l-8 24h-30z"/><path class="f pop" style="--i:3" d="M166 76h30l-8 24h-30z"/><path class="s" d="M204 76h30l-8 24h-30z"/><path class="f pop" style="--i:4" d="M204 76h30l-8 24h-30z"/><path class="s" d="M242 76h30l-8 24h-30z"/><path class="f pop" style="--i:5" d="M242 76h30l-8 24h-30z"/><path class="s" d="M42 108h30l-8 24h-30z"/><path class="f pop" style="--i:1" d="M42 108h30l-8 24h-30z"/><path class="s" d="M80 108h30l-8 24h-30z"/><path class="f pop" style="--i:2" d="M80 108h30l-8 24h-30z"/><path class="s" d="M118 108h30l-8 24h-30z"/><path class="f pop" style="--i:3" d="M118 108h30l-8 24h-30z"/><path class="s" d="M156 108h30l-8 24h-30z"/><path class="f pop" style="--i:4" d="M156 108h30l-8 24h-30z"/><path class="s" d="M194 108h30l-8 24h-30z"/><path class="f pop" style="--i:5" d="M194 108h30l-8 24h-30z"/><path class="s" d="M232 108h30l-8 24h-30z"/><path class="f pop" style="--i:6" d="M232 108h30l-8 24h-30z"/></svg>
+        <p class="number"><b class="big">3.2 MW</b> <span>of solar, 35% lower CO<sub>2</sub> emissions</span></p>
+        <h3>Solar installation</h3>
+        <p class="where">Sustainability Officer, BAT</p>
+        <p>I led the project to put solar power on the factory.</p>
+        <details><summary>What I did</summary><ul><li>Cut factory emissions by 35%</li><li>Routed the excess renewable energy to the national grid</li></ul></details>
+      </article>
+      <article data-kind="manufacturing">
+        <svg class="pic" viewBox="0 0 320 150" aria-hidden="true"><path class="s" d="M72.0 130.0L62.0 130.0M73.1 116.2L67.2 115.3M76.3 102.8L70.6 101.0M81.6 90.0L76.2 87.3M88.8 78.3L80.7 72.4M97.8 67.8L93.5 63.5M108.3 58.8L104.7 54.0M120.0 51.6L117.3 46.2M132.8 46.3L129.7 36.8M146.2 43.1L145.3 37.2M160.0 42.0L160.0 36.0M173.8 43.1L174.7 37.2M187.2 46.3L190.3 36.8M200.0 51.6L202.7 46.2M211.7 58.8L215.3 54.0M222.2 67.8L226.5 63.5M231.2 78.3L239.3 72.4M238.4 90.0L243.8 87.3M243.7 102.8L249.4 101.0M246.9 116.2L252.8 115.3M248.0 130.0L258.0 130.0"/><path class="s" d="M56.0 130.0A104 104 0 0 1 264.0 130.0"/><path class="a thick draw" pathLength="1" style="--i:3" d="M215.7 42.2A104 104 0 0 1 233.5 56.5"/><g class="needle"><path class="a" d="M160 130V44"/></g><circle class="f" cx="160" cy="130" r="5"/></svg>
+        <p class="number"><b class="big">68 to 75%</b> <span>OEE, and 8 more minutes of MTBF</span></p>
+        <h3>Machine performance</h3>
+        <p class="where">IWS Maintenance Lead, BAT</p>
+        <p>I led a technical team of 35+ through large machine audits and maintenance events.</p>
+        <details><summary>What I did</summary><ul><li>Analyzed spare part lifetimes</li><li>Placed purchase indents to support preventive maintenance and reduce breakdowns</li></ul></details>
+      </article>
+      <article data-kind="sustainability">
+        <svg class="pic" viewBox="0 0 320 150" aria-hidden="true"><circle class="s wide" cx="160" cy="75" r="52"/><circle class="a wide ring" cx="160" cy="75" r="52" pathLength="100" transform="rotate(-90 160 75)"/><path class="a" d="M160 48c10 14 16 22 16 31a16 16 0 0 1-32 0c0-9 6-17 16-31z"/><path class="s" d="M44 60q8-6 16 0t16 0"/><path class="s" d="M44 75q8-6 16 0t16 0"/><path class="s" d="M44 90q8-6 16 0t16 0"/><path class="s" d="M244 60q8-6 16 0t16 0"/><path class="s" d="M244 75q8-6 16 0t16 0"/><path class="s" d="M244 90q8-6 16 0t16 0"/></svg>
+        <p class="number"><b class="big">32%</b> <span>water recycling rate</span></p>
+        <h3>Water stewardship</h3>
+        <p class="where">Sustainability Officer, BAT</p>
+        <p>I directed the Alliance for Water Stewardship certification project for the Savar factory.</p>
+        <details><summary>What I did</summary><ul><li>Helped put ETP, STP and RO purification systems in place</li><li>Received a Spotlight recognition for the surveillance audit, April 2023</li></ul></details>
+      </article>
+      <article data-kind="manufacturing">
+        <svg class="pic" viewBox="0 0 320 150" aria-hidden="true"><path class="a draw" pathLength="1" style="--i:0" d="M62 27C104 27 100 75 138 75"/><circle class="g" cx="54" cy="27" r="7"/><path class="a draw" pathLength="1" style="--i:1" d="M62 51C104 51 100 75 138 75"/><circle class="g" cx="54" cy="51" r="7"/><path class="a draw" pathLength="1" style="--i:2" d="M62 75C104 75 100 75 138 75"/><circle class="g" cx="54" cy="75" r="7"/><path class="a draw" pathLength="1" style="--i:3" d="M62 99C104 99 100 75 138 75"/><circle class="g" cx="54" cy="99" r="7"/><path class="a draw" pathLength="1" style="--i:4" d="M62 123C104 123 100 75 138 75"/><circle class="g" cx="54" cy="123" r="7"/><rect class="s" x="138" y="48" width="56" height="54"/><rect class="s" x="148" y="58" width="36" height="16"/><path class="a draw" pathLength="1" style="--i:6" d="M194 75h70"/><rect class="f pop" style="--i:7" x="206" y="80" width="14" height="14"/><rect class="f pop" style="--i:8" x="230" y="80" width="14" height="14"/><rect class="f pop" style="--i:9" x="254" y="80" width="14" height="14"/></svg>
+        <p class="number"><b class="big">GBP 102K</b> <span>saved, and a Best Initiative Award</span></p>
+        <h3>In-house flavour capability</h3>
+        <p class="where">Team of five, BAT</p>
+        <p>We built a flavour capability for Protos machines with our own design and modifications.</p>
+        <details><summary>What I did</summary><ul><li>Used localized spares</li><li>Made the factory less dependent on the original manufacturer</li></ul></details>
+      </article>
+      <article data-kind="safety">
+        <svg class="pic" viewBox="0 0 320 150" aria-hidden="true"><rect class="s" x="52" y="24" width="64" height="102"/><path class="s" d="M62 86h44M62 98h44M62 110h26"/><circle class="s" cx="84" cy="54" r="16"/><path class="a thick draw" pathLength="1" style="--i:0" d="M76 54l6 6 11-12"/><rect class="s" x="128" y="24" width="64" height="102"/><path class="s" d="M138 86h44M138 98h44M138 110h26"/><circle class="s" cx="160" cy="54" r="16"/><path class="a thick draw" pathLength="1" style="--i:2" d="M152 54l6 6 11-12"/><rect class="s" x="204" y="24" width="64" height="102"/><path class="s" d="M214 86h44M214 98h44M214 110h26"/><circle class="s" cx="236" cy="54" r="16"/><path class="a thick draw" pathLength="1" style="--i:4" d="M228 54l6 6 11-12"/></svg>
+        <p class="number"><b class="big">3 systems</b> <span>set up for a newly built factory</span></p>
+        <h3>Safety for a new factory</h3>
+        <p class="where">Sustainability Officer, BAT</p>
+        <p>I established the safety protocols, risk assessments and work permits for the Savar site.</p>
+        <details><summary>What I did</summary><ul><li>Covered protocols, risk assessments and work permits from the start</li><li>Added a 3R (reduce, reuse, recycle) waste management system</li></ul></details>
+      </article>
+      <article data-kind="safety digital">
+        <svg class="pic" viewBox="0 0 320 150" aria-hidden="true"><path class="a draw" pathLength="1" style="--i:0" d="M40 28L160 75"/><path class="a draw" pathLength="1" style="--i:1" d="M40 75L160 75"/><path class="a draw" pathLength="1" style="--i:2" d="M40 122L160 75"/><path class="a draw" pathLength="1" style="--i:3" d="M100 20L160 75"/><path class="a draw" pathLength="1" style="--i:4" d="M100 130L160 75"/><path class="a draw" pathLength="1" style="--i:0" d="M220 20L160 75"/><path class="a draw" pathLength="1" style="--i:1" d="M220 130L160 75"/><path class="a draw" pathLength="1" style="--i:2" d="M280 28L160 75"/><path class="a draw" pathLength="1" style="--i:3" d="M280 75L160 75"/><path class="a draw" pathLength="1" style="--i:4" d="M280 122L160 75"/><circle class="g" cx="40" cy="28" r="6"/><circle class="g" cx="40" cy="75" r="6"/><circle class="g" cx="40" cy="122" r="6"/><circle class="g" cx="100" cy="20" r="6"/><circle class="g" cx="100" cy="130" r="6"/><circle class="g" cx="220" cy="20" r="6"/><circle class="g" cx="220" cy="130" r="6"/><circle class="g" cx="280" cy="28" r="6"/><circle class="g" cx="280" cy="75" r="6"/><circle class="g" cx="280" cy="122" r="6"/><rect class="s solid" x="124" y="50" width="72" height="50"/><path class="s" d="M124 62h72"/><path class="a" d="M134 74h34M134 84h50"/></svg>
+        <p class="number"><b class="big">1 platform</b> <span>for contractor management</span></p>
+        <h3>Innometrics</h3>
+        <p class="where">Sustainability Officer, BAT</p>
+        <p>A process optimization and digitalization project: I managed the platform that digitizes contractor management across BAT Bangladesh.</p>
+        <details><summary>What I did</summary><ul><li>Covers the full contractor management system</li><li>Brings it into one digital platform</li></ul></details>
+      </article>
+      <article data-kind="digital">
+        <svg class="pic" viewBox="0 0 320 150" aria-hidden="true"><path class="s" d="M30 14v120h262"/><path class="s dash" d="M30 84h262"/><path class="a draw slow" pathLength="1" style="--i:0" d="M30 22L88 94L88 30L140 100L140 18L200 90L200 28L256 98L256 26"/><circle class="f pop" style="--i:2" cx="88" cy="94" r="4"/><circle class="f pop" style="--i:5" cx="140" cy="100" r="4"/><circle class="f pop" style="--i:8" cx="200" cy="90" r="4"/><circle class="f pop" style="--i:11" cx="256" cy="98" r="4"/></svg>
+        <p class="number"><b class="big">Q-learning</b> <span>for inventory ordering</span></p>
+        <h3>Smarter reorder decisions</h3>
+        <p class="where">Course project, Uppsala University</p>
+        <p>A reinforcement learning model that decides when to reorder stock.</p>
+        <details><summary>What I did</summary><ul><li>Coded in Python with AI assistance</li><li>Compared with a tuned reorder rule</li></ul></details>
+      </article>
+    </div>
+
+    <!-- MOMENTS: photos and awards from Rawha's LinkedIn. Swap the files in assets. -->
+    <h2>Along the way</h2>
+    <div class="moments">
+      <figure><button data-photo aria-label="Enlarge photo: A new start"><img class="top" src="assets/photo-first-day.jpg" width="800" height="1066" loading="lazy" alt="Rawha in a suit in front of the BAT Bangladesh sign"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption><span>January 2022</span><b>A new start</b>Joining BAT Bangladesh.</figcaption></figure>
+      <figure><button data-photo aria-label="Enlarge photo: On the factory floor"><img src="assets/photo-factory-floor.jpg" width="800" height="533" loading="lazy" alt="Rawha and a colleague in hard hats reviewing notes beside a machine"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption><span>2022</span><b>On the factory floor</b>Featured in the company's STEM Up campaign.</figcaption></figure>
+      <figure><button data-photo aria-label="Enlarge photo: Marvels of IWS"><img src="assets/photo-stage.jpg" width="800" height="533" loading="lazy" alt="Rawha's team receiving an award on stage at Marvels of IWS"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption><span>October 2024 to January 2025</span><b>Marvels of IWS</b>My Cell 1 team took consecutive podiums.</figcaption></figure>
+      <figure><button data-photo aria-label="Enlarge photo: Best Initiative Award"><img class="whole" src="assets/photo-best-initiative.jpg" width="1090" height="1166" loading="lazy" alt="Framed Best Initiatives display on the factory wall, showing Rawha and four teammates and the savings of GBP 102K"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption><span>April 2026</span><b>Best Initiative Award</b>Our team of five, displayed at the factory entrance.</figcaption></figure>
+      <figure><button data-photo aria-label="Enlarge photo: Impact Award Gold"><img src="assets/photo-award.jpg" width="600" height="800" loading="lazy" alt="Impact Award Gold medal in a wooden case"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption><span>June 2026</span><b>Impact Award Gold</b>For Spare-sync, my spare parts app.</figcaption></figure>
+      <div class="more">
+        <p><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><span>May 2020</span><b>NASA Space Apps Challenge</b>Global Honorable Mention. I led team BRACU Duronto into the top 45 of 1,422 projects.</p>
+        <p><svg class="i" aria-hidden="true"><use href="#i-leaf"/></svg><span>April 2023</span><b>Spotlight recognition, BAT</b>For my part in the water stewardship surveillance audit.</p>
+      </div>
+    </div>
+
+    <!-- EXPERIENCE: one section per organization, newest role first -->
+    <h2 id="experience">Experience</h2>
+    <div class="jobs">
+      <section class="job">
+        <div class="employer">
+          <img class="org navy" src="assets/logos/bat-white.png" width="508" height="174" loading="lazy" alt="BAT logo">
+          <h3>BAT Bangladesh</h3>
+          <p class="years">4 years 7 months</p>
+          <p class="where">Jan 2022 – Aug 2026, Dhaka</p>
+        </div>
+        <ol class="roles">
+          <li>
+            <p class="dates">Jan 2026 – Aug 2026</p>
+            <h4>IWS Maintenance Lead</h4>
+            <p>Raised OEE from 68% to 75% and led a 35+ member technical team. Part of the five-person project team that won a Best Initiative Award.</p>
+            <details><summary>More about this role</summary><ul><li>Directed large-scale machine audits and comprehensive maintenance events.</li><li>Increased MTBF by 8 minutes in regular operations.</li><li>Designed and deployed Spare-sync, a Power Apps application for spare parts inventory, shelf life, machine condition, spare requirements and cannibalization history, with built-in authorization and approval.</li><li>Relocation project manager for the 6 modules of Cell 5: led their end-to-end move between factories, with a production ramp-up that achieved target volumes.</li><li>Analyzed spare part lifetimes and placed purchase indents to support preventive maintenance and reduce breakdowns.</li></ul></details>
+          </li>
+          <li>
+            <p class="dates">Jun 2024 – Dec 2025</p>
+            <h4>IWS Process Lead</h4>
+            <p>Implemented the Integrated Work System in manufacturing and warehousing, and led the change management forum.</p>
+            <details><summary>More about this role</summary><ul><li>Introduced CIL, CL and DH DMS with loss elimination tools (IPS, 6W2H, UPS).</li><li>Managed end-to-end spare parts inventory and daily dispatch for a high-volume manufacturing facility.</li><li>Led shift teams to remove supply chain bottlenecks, standardizing warehouse-to-floor material flows and implementing 3R.</li><li>Used Kaizen to standardize workflows and drive efficiency gains across the floor.</li></ul></details>
+          </li>
+          <li>
+            <p class="dates">Jan 2022 – May 2024</p>
+            <h4>Sustainability Officer</h4>
+            <p>Led a 3.2 MW solar installation and the Alliance for Water Stewardship certification project for the Savar factory.</p>
+            <details><summary>More about this role</summary><ul><li>Cut factory CO<sub>2</sub> emissions by 35% and routed excess renewable energy to the national grid.</li><li>Played a core role in reaching a 32% water recycling rate through ETP, STP and RO purification systems.</li><li>Set up safety protocols, risk assessments and work permit systems for a newly built factory in Savar, alongside a 3R waste management system.</li><li>Managed Innometrics, a platform that digitizes contractor management across BAT Bangladesh.</li></ul></details>
+          </li>
+        </ol>
+      </section>
+      <section class="job">
+        <div class="employer">
+          <img class="org" src="assets/logos/instantkaj.png" width="900" height="150" loading="lazy" alt="Instantkaj logo">
+          <h3><a href="https://instantkaj.com/">Instantkaj.com</a></h3>
+          <p class="years">1 year 6 months</p>
+          <p class="where">Oct 2020 – Mar 2022, Dhaka</p>
+        </div>
+        <ol class="roles">
+          <li>
+            <h4>Founder</h4>
+            <p>Scaled a freelance marketplace to 800 professionals and 120 employers, with 60% customer retention.</p>
+            <details><summary>More about this role</summary><ul><li>Earned recognition from multiple venture capital and startup incubation programs.</li><li>Handled fundraising and business modeling, mapping TAM, SAM, SOM and financial projections for investor pitches.</li><li>Drove digital marketing and customer acquisition using SWOT, SOAR and PESTLE analyses.</li></ul></details>
+          </li>
+        </ol>
+      </section>
+      <section class="job">
+        <div class="employer">
+          <img class="org violet" src="assets/logos/no-borders-white.png" width="514" height="90" loading="lazy" alt="No Borders IT logo">
+          <h3>No Borders IT Ltd</h3>
+          <p class="years">1 year 3 months</p>
+          <p class="where">Oct 2020 – Dec 2021, Dhaka</p>
+        </div>
+        <ol class="roles">
+          <li>
+            <h4>Software Engineer, part-time</h4>
+            <p>Worked as a software engineer next to my studies and freelance projects, with Python, Java and JavaScript.</p>
+          </li>
+        </ol>
+      </section>
+      <section class="job">
+        <div class="employer">
+          <img class="org" src="assets/logos/bucc.png" width="259" height="331" loading="lazy" alt="BRAC University Computer Club logo">
+          <h3><a href="https://www.bracucc.org/">BRAC University Computer Club</a></h3>
+          <p class="years">1 year 11 months</p>
+          <p class="where">Jan 2020 – Nov 2021, Dhaka</p>
+        </div>
+        <ol class="roles">
+          <li>
+            <h4>Vice President</h4>
+            <p>Directed a 500-member student community and delivered 6 national and 20 intra-university events.</p>
+            <details><summary>More about this role</summary><ul><li>Led a 22-person executive board.</li><li>Ran hackathons, programming competitions and technical bootcamps.</li><li>Negotiated corporate sponsorships with leading Bangladeshi companies to secure funding and industry trainers.</li><li>Mentored students in practical projects and programming in Python, Java and PHP.</li></ul></details>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <h2>How I work</h2>
+    <ul class="methods"><li><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><h3>Finding the cause</h3><p>Root cause analysis and loss elimination tools: IPS, 6W2H, UPS</p></li><li><svg class="i" aria-hidden="true"><use href="#i-refresh-cw"/></svg><h3>Improving the process</h3><p>IWS, Lean, Six Sigma, Kaizen, and efficiency tools such as GSUM</p></li><li><svg class="i" aria-hidden="true"><use href="#i-calendar-check"/></svg><h3>Managing every day</h3><p>Daily management systems: Incident Elimination, Autonomous Maintenance, Planned Maintenance, Supply Network</p></li><li><svg class="i" aria-hidden="true"><use href="#i-workflow"/></svg><h3>Leading change</h3><p>Change management, cross-functional leadership, cost optimization and a sustainability mindset</p></li></ul>
+
+    <h2>Education</h2>
+    <div class="schools">
+      <article>
+        <img class="org tall" src="assets/logos/uppsala-university.png" width="629" height="597" loading="lazy" alt="Uppsala University logo">
+        <div>
+          <h3>MSc in Industrial Management and Innovation (Industrial Analytics)</h3>
+          <p class="where">Uppsala University, Sep 2026 – expected Jun 2028</p>
+          <p>Industrial data analytics, predictive modeling, supply chain operations and sustainable manufacturing. Coursework includes AI for Industrial Analytics with Python, NumPy and Matplotlib.</p>
+        </div>
+      </article>
+      <article>
+        <img class="org tall" src="assets/logos/brac-university.png" width="400" height="367" loading="lazy" alt="BRAC University logo">
+        <div>
+          <h3>BSc in Computer Science and Engineering</h3>
+          <p class="where">BRAC University, Jan 2018 – Feb 2022</p>
+          <p>CGPA 3.52 of 4.00, four times on the Dean’s List. Algorithms, database systems, software engineering and network infrastructure.</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- SKILLS: each tile is an icon from the sprite at the top of the page, and a name -->
+    <h2 id="skills">Skills</h2>
+    <div class="skills">
+      <section class="teal"><h3>Data and software</h3><ul><li><svg class="i brand" aria-hidden="true"><use href="#i-python"/></svg><span>Python</span></li><li><svg class="i" aria-hidden="true"><use href="#i-database"/></svg><span>SQL</span></li><li><svg class="i brand" aria-hidden="true"><use href="#i-java"/></svg><span>Java</span></li><li><svg class="i brand" aria-hidden="true"><use href="#i-powerapps"/></svg><span>Power Apps</span></li><li><svg class="i brand" aria-hidden="true"><use href="#i-powerautomate"/></svg><span>Power Automate</span></li><li><svg class="i brand" aria-hidden="true"><use href="#i-powerbi"/></svg><span>Power BI</span></li><li><svg class="i brand" aria-hidden="true"><use href="#i-excel"/></svg><span>Excel and VBA</span></li><li><svg class="i brand" aria-hidden="true"><use href="#i-sharepoint"/></svg><span>SharePoint</span></li><li><svg class="i brand" aria-hidden="true"><use href="#i-sap"/></svg><span>SAP (month-end, PO posting)</span></li><li><svg class="i brand" aria-hidden="true"><use href="#i-numpy"/></svg><span>NumPy</span></li><li><svg class="i" aria-hidden="true"><use href="#i-chart-line"/></svg><span>Data analysis and visualization</span></li><li><svg class="i" aria-hidden="true"><use href="#i-clapperboard"/></svg><span>Graphics and video editing</span></li></ul></section>
+      <section class="blue"><h3>Industrial management</h3><ul><li><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg><span>Integrated Work System</span></li><li><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg><span>Maintenance operations</span></li><li><svg class="i" aria-hidden="true"><use href="#i-warehouse"/></svg><span>Warehouse operations</span></li><li><svg class="i" aria-hidden="true"><use href="#i-factory"/></svg><span>Production coordination</span></li><li><svg class="i" aria-hidden="true"><use href="#i-chart-column"/></svg><span>Commercial analytics</span></li><li><svg class="i" aria-hidden="true"><use href="#i-calendar-check"/></svg><span>Planning</span></li><li><svg class="i" aria-hidden="true"><use href="#i-clipboard-check"/></svg><span>Contractor audits</span></li><li><svg class="i" aria-hidden="true"><use href="#i-square-kanban"/></svg><span>Project management</span></li></ul></section>
+      <section class="green"><h3>Environment, health and safety</h3><ul><li><svg class="i" aria-hidden="true"><use href="#i-triangle-alert"/></svg><span>Risk assessment</span></li><li><svg class="i" aria-hidden="true"><use href="#i-hard-hat"/></svg><span>Workplace safety</span></li><li><svg class="i" aria-hidden="true"><use href="#i-presentation"/></svg><span>Safety training</span></li><li><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg><span>Sustainability reporting</span></li><li><svg class="i" aria-hidden="true"><use href="#i-sprout"/></svg><span>Environ&shy;mental impact</span></li><li><svg class="i" aria-hidden="true"><use href="#i-building-2"/></svg><span>Construction compliance</span></li></ul></section>
+      <section class="violet"><h3>Leadership</h3><ul><li><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span>Team leadership</span></li><li><svg class="i" aria-hidden="true"><use href="#i-handshake"/></svg><span>Negotiation</span></li><li><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg><span>Conflict management</span></li><li><svg class="i" aria-hidden="true"><use href="#i-split"/></svg><span>Decision-making</span></li><li><svg class="i" aria-hidden="true"><use href="#i-lightbulb"/></svg><span>Critical thinking</span></li><li><svg class="i" aria-hidden="true"><use href="#i-headset"/></svg><span>Customer engagement</span></li><li><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg><span>Entrepreneur&shy;ship</span></li></ul></section>
+      <section class="speak"><h3>Languages and driving</h3><ul class="langs"><li><b>Bengali</b><span>Native</span><i aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i></i></li><li><b>English</b><span>C1, all skills</span><i aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></i></li><li><b>Hindi</b><span>Spoken B2, listening C1</span><i aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></i></li><li><b>Driving</b><span>Licence B</span></li></ul></section>
+    </div>
+  </div>
+</section>
+<dialog class="cv" aria-label="My CV" data-lenis-prevent>
+  <div class="bar"><b>Rawha Mikdad, CV</b><a class="button" href="assets/Rawha_Mikdad_CV.pdf" download hidden>Download PDF</a><button aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <img data-src="assets/cv-page-1.png" width="1600" height="2262" alt="CV, page 1: about me, skills and work experience at BAT Bangladesh"><img data-src="assets/cv-page-2.png" width="1600" height="2262" alt="CV, page 2: work experience, Instantkaj, No Borders IT, the computer club and education"><img data-src="assets/cv-page-3.png" width="1600" height="2262" alt="CV, page 3: education, languages and driving licence">
+</dialog>
+<dialog class="lightbox" aria-label="Photo"><button aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><img alt=""><p></p></dialog>
+
+<section class="end" id="contact">
+  <div class="wrap">
+    <img src="assets/portrait.jpg" alt="Rawha Mikdad in glasses, a bow tie and a black patterned evening jacket" width="800" height="800" loading="lazy">
+    <div>
+      <h2>Shall we write the next chapter?</h2>
+      <p>I am based in Uppsala and looking for a summer internship, an MSc thesis project or a part-time role in industrial analytics, operations, supply chain or sustainability.</p>
+      <p class="actions">
+        <a class="button" href="mailto:rawhamikdadchowdhury@gmail.com">Email me</a>
+        <a class="button quiet" href="assets/Rawha_Mikdad_CV.pdf" data-cv>Open my CV</a>
+      </p>
+      <ul class="links">
+        <li><a href="mailto:rawhamikdadchowdhury@gmail.com">rawhamikdadchowdhury@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/rawha-mikdad">LinkedIn</a></li>
+        <li><a href="https://wa.me/46769664023">WhatsApp +46 76 966 40 23</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

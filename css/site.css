@@ -35,7 +35,9 @@ main { position: relative; z-index: 1; }
 .stop { --k: min(1vw, 1.7vh); position: relative; min-height: 175vh; padding: 0 var(--gutter); cursor: grab; touch-action: pan-y; }
 .stop.dragging { cursor: grabbing; user-select: none; }
 .copy { position: sticky; top: 0; width: clamp(min(300px, 47%), 41%, max(520px, 41 * var(--k))); min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(56px, 8.6vh, 130px) 0 clamp(18px, 10vh, 100px); cursor: auto; }
-.copy h2 { font-size: clamp(23px, 2.8 * var(--k), 140px); }
+/* The job title leads each chapter, then where and when, then the story in a line */
+.copy h2 { font-size: clamp(26px, 3.3 * var(--k), 165px); font-weight: 750; line-height: 1.06; color: var(--c); }
+.story { margin-top: clamp(6px, 1.3vh, 18px); font-size: clamp(16px, 1.55 * var(--k), 62px); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
 .copy h1 { font-size: clamp(38px, 6.3 * var(--k), 285px); }
 .stop.right .copy { margin-left: auto; }
 .role { margin-top: clamp(5px, 1.1vh, 14px); font-size: clamp(13.5px, 1.02 * var(--k), 40px); font-weight: 640; line-height: 1.5; }
@@ -46,7 +48,7 @@ main { position: relative; z-index: 1; }
 .stop.violet { --c: #bdb0e6; } .stop.teal { --c: #7fc8cf; } .stop.coral { --c: #e6a692; } .stop.green { --c: #96c9a8; } .stop.blue { --c: #9fbad6; }
 .copy p b { font-weight: 700; color: #fff; }
 .facts { display: flex; gap: clamp(14px, 2.1 * var(--k), 80px); margin-top: clamp(8px, 1.9vh, 26px); }
-.facts .big { display: block; font-size: clamp(22px, 2.5 * var(--k), 104px); font-weight: 700; line-height: 1.1; white-space: nowrap; color: var(--c); font-variant-numeric: tabular-nums; }
+.facts .big { display: block; font-size: clamp(20px, 2 * var(--k), 88px); font-weight: 700; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .facts li { flex: 0 1 auto; min-width: min-content; text-align: center; }
 .facts span { display: block; max-width: 13em; margin: 3px auto 0; font-size: clamp(12.5px, .95 * var(--k), 36px); line-height: 1.35; text-wrap: balance; }
 .here .facts .big { animation: gain 1.1s both cubic-bezier(.2, .7, .2, 1); }
@@ -179,7 +181,7 @@ details li::marker { color: var(--accent); }
 .theme { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-content: center; }
 .theme .i { grid-row: span 2; width: 44px; height: 44px; padding: 10px; border-radius: 6px; background: color-mix(in srgb, var(--c) 14%, var(--base)); color: var(--c); }
 .theme h3 { font-size: 18px; }
-.theme p { color: var(--soft); font-size: 14px; line-height: 1.45; }
+.theme p { margin-top: 3px; color: var(--c); font-size: 15.5px; font-weight: 680; line-height: 1.35; }
 .results dl { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; }
 .results dl div { --rx: 0; --ry: 0; display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 18px 18px 16px; border: 1px solid var(--line); border-radius: 6px; background: linear-gradient(155deg, color-mix(in srgb, var(--c) 12%, var(--panel)), var(--panel) 62%); transition: transform .25s ease-out, border-color .25s; }
 .results dl div:hover { border-color: var(--c); transform: perspective(700px) rotateX(calc(var(--rx) * 6deg)) rotateY(calc(var(--ry) * 7deg)); }
@@ -235,11 +237,12 @@ details li::marker { color: var(--accent); }
 .projects article.enter { animation: enter .45s both; }
 @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
 .pic { display: block; width: calc(100% + 48px); margin: 0 -24px; padding: 14px 0; background: #111116; border-radius: 5px 5px 0 0; }
-.number { display: flex; flex-direction: column; margin-top: 20px; min-height: 5.1em; font-size: 15px; line-height: 1.4; }
+.number { display: flex; flex-direction: column; margin-top: 14px; min-height: 5.1em; font-size: 15px; line-height: 1.4; }
 .number .big { font-size: 30px; line-height: 1.2; color: var(--accent); }
 .projects h3 { margin-top: 4px; }
-.projects .where { font-size: 15px; }
-.projects .where + p { margin-top: 10px; min-height: 5em; }
+.as { margin-top: 18px; font-size: 14px; line-height: 1.4; color: var(--soft); }
+.as b { display: block; font-size: 19px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.projects h3 + p { margin-top: 10px; min-height: 5em; }
 .projects details { margin-top: 6px; font-size: 15px; }
 
 /* The small drawings. Their moves run when seen, and again on hover. */
@@ -313,10 +316,11 @@ dialog.cv { width: min(96vw, 940px); max-width: none; height: 94vh; max-height: 
 .roles > li + li { margin-top: 30px; }
 .roles > li {
    padding-left: 32px; }
-.roles > li::before { content: ''; position: absolute; left: 0; top: 9px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
-.roles > li:not(:last-child)::after { content: ''; position: absolute; left: 5px; top: 26px; bottom: -32px; width: 1px; background: var(--accent); opacity: .5; }
-.roles h4 { margin: 0; font-size: 21px; font-weight: 640; line-height: 1.35; }
-.roles h4 + p { margin-top: 8px; max-width: 42em; }
+.roles > li::before { content: ''; position: absolute; left: 0; top: 12px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+.roles > li:not(:last-child)::after { content: ''; position: absolute; left: 5px; top: 30px; bottom: -32px; width: 1px; background: var(--accent); opacity: .5; }
+.roles h4 { margin: 0; font-size: 27px; font-weight: 720; line-height: 1.3; letter-spacing: -.015em; color: var(--accent); }
+.dates { margin-top: 2px; }
+.dates + p, .roles h4 + p:not(.dates) { margin-top: 8px; max-width: 42em; }
 .dates { font-variant-numeric: tabular-nums; }
 
 /* How I work, education, skills */
@@ -398,7 +402,8 @@ dialog.cv { width: min(96vw, 940px); max-width: none; height: 94vh; max-height: 
   .copy, #start .copy { width: 100%; justify-content: flex-end; padding: max(150px, 30svh) var(--gutter) clamp(14px, 2.6vh, 48px); pointer-events: none; }
   .copy > * { pointer-events: auto; max-width: 40em; }
   .copy h1 { font-size: clamp(36px, min(12.6vw, 7vh), 120px); }
-  .copy h2 { font-size: clamp(23px, min(7.4vw, 4.2vh), 64px); }
+  .copy h2 { font-size: clamp(25px, min(8.2vw, 4.7vh), 74px); }
+  .story { font-size: clamp(15.5px, min(4.5vw, 2.5vh), 36px); }
   .lead, .me { font-size: clamp(14px, 1.15 * var(--k), 52px); line-height: 1.45; }
   .facts .big { font-size: clamp(20px, 2 * var(--k), 90px); }
   .facts { gap: clamp(10px, 4vw, 40px); }
@@ -414,6 +419,9 @@ dialog.cv { width: min(96vw, 940px); max-width: none; height: 94vh; max-height: 
 /* Short laptop windows: the sentence in my own voice says it, the short tags can go */
 @media (max-height: 740px) and (min-aspect-ratio: 115/100) { .tags { display: none; } }
 @media (min-height: 560px) and (max-height: 740px) and (min-aspect-ratio: 115/100) { .copy { padding-block: 58px 74px; } }
+/* The last chapter has the most text: on short, wide screens its title goes on one line */
+@media (max-height: 740px) and (min-aspect-ratio: 115/100) { #uppsala h2 { font-size: clamp(19px, 2.45 * var(--k), 28px); } #uppsala .story { display: none; } }
+@media (max-height: 479px) and (min-aspect-ratio: 115/100) { #uppsala .say { display: none; } }
 /* Upright phones: room for the text and its game comes first */
 @media (max-width: 559px) and (max-height: 900px) { .tags { display: none; } }
 @media (max-width: 559px) and (max-height: 700px) { .view, #start .open { display: none; } }
@@ -421,8 +429,8 @@ dialog.cv { width: min(96vw, 940px); max-width: none; height: 94vh; max-height: 
 @media (max-height: 559px) and (max-width: 900px) { .home { display: none; } nav.top { justify-content: space-between; } header { padding-block: 0; } }
 /* The smallest screens keep the title, the numbers and the game */
 @media (max-width: 559px) and (max-height: 700px) { .copy h1 { font-size: clamp(30px, 11vw, 46px); white-space: nowrap; } .copy h1 br, .copy h2 br { display: none; } .go { width: 100%; } }
-@media (max-width: 559px) and (max-height: 600px), (max-width: 340px), (max-height: 400px) { .stop .copy > p:not([class]), .open, #start .open { display: none; } .facts .big { font-size: 19px; } .copy .actions { flex-wrap: nowrap; } .copy .button { padding: 0 14px; } .task em { display: none; } .copy .button { white-space: nowrap; padding: 0 11px; } }
-@media (min-width: 560px) and (max-height: 400px) { .me, .stop .role { display: none; } .copy h2 { font-size: 20px; } .copy .say { min-height: 0; } }
+@media (max-width: 559px) and (max-height: 600px), (max-width: 340px), (max-height: 400px) { .stop .story { display: none; } .picks.three button { padding-inline: 2px; } .stop .copy > p:not([class]), .open, #start .open { display: none; } .facts .big { font-size: 19px; } .copy .actions { flex-wrap: nowrap; } .copy .button { padding: 0 14px; } .task em { display: none; } .copy .button { white-space: nowrap; padding: 0 11px; } }
+@media (min-width: 560px) and (max-height: 400px) { .me, .stop .story { display: none; } .copy h2 { font-size: 20px; } .copy .say { min-height: 0; } }
 @media (min-width: 560px) and (max-height: 640px) and (min-aspect-ratio: 115/100) { .trail { display: none; } .copy, #start .copy { padding-bottom: 14px; } .stop h2 br { display: none; } .open, .view { display: none; } .up { bottom: 12px; } }
 @media (max-width: 559px) { nav.top { justify-content: space-between; gap: 0 6px; font-size: clamp(12px, 3.6vw, 15px); } .home, .walk { display: none; } }
 
@@ -439,7 +447,7 @@ dialog.cv { width: min(96vw, 940px); max-width: none; height: 94vh; max-height: 
   .venture li .i { position: absolute; left: 0; top: 0; }
   .venture li b { margin: 0 0 2px; }
   .venture li:not(:last-child)::after { left: 21.5px; right: auto; top: 44px; bottom: 0; width: 1px; height: auto; background: var(--c); transform: none; }
-  .number, .projects .where + p { min-height: 0; }
+  .number, .projects h3 + p { min-height: 0; }
   .projects h3 { margin-top: 14px; }
   .methods { gap: 32px 24px; }
   .skills .teal ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }

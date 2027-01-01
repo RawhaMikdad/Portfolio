@@ -15,6 +15,7 @@ A static site. It needs no build step: upload the files as they are.
 | Words, code lines and jobs used in the games | `FIND`, `HELLO` and `MATCH` in `js/config.js` |
 | Lighting, scroll camera, drag and click | `js/scene.js` |
 | CV | replace `assets/Rawha_Mikdad_CV.pdf` and the page images `assets/cv-page-1.png` to `3`, keep the names |
+| WhatsApp button | `CHAT` in `js/main.js`: the number in base 36, written backwards. Never write the number itself in these files |
 | Portrait (3D frame and contact section) | replace `assets/portrait.jpg` with a square image |
 | Photos in "Along the way" | the `assets/photo-*.jpg` files |
 

@@ -50,6 +50,13 @@ $$('[data-range]').forEach((r) => r.addEventListener('input', () => world?.act(r
 
 Object.values(panels).forEach((el) => ['click', 'input'].forEach((e) => el.addEventListener(e, () => el.classList.add('played'))));
 
+// ---- WhatsApp button: the number is kept out of the page text, so simple address collectors do not find it ----
+const CHAT = 'zp7ghhl';
+$$('[data-chat]').forEach((b) => {
+  b.hidden = false;
+  b.addEventListener('click', () => open('https://wa.me/' + parseInt([...CHAT].reverse().join(''), 36), '_blank', 'noopener'));
+});
+
 // ---- Progress trail ----
 const trail = $$('.trail a');
 function arrive(name) {

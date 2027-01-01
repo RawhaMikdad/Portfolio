@@ -64,13 +64,15 @@ header { position: fixed; inset: 0 0 auto; z-index: 6; padding: clamp(0px, 1.1vh
 .away header { box-shadow: 0 1px 0 var(--line); }
 .past header { background: color-mix(in srgb, var(--base) 92%, transparent); }
 nav.top { display: flex; align-items: center; gap: 4px 30px; font-weight: 560; }
-.home { margin-right: auto; font-weight: 700; }
+.home { display: flex; align-items: center; gap: .43em; margin-right: auto; font-size: 1.3em; font-weight: 600; line-height: 1; }
+.home i { width: 1.5px; height: 1.15em; background: var(--accent); }
 .rise-up { display: none; }
 .up { position: fixed; z-index: 5; right: max(20px, 1.6vw); bottom: 22px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: var(--base); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .3s, transform .3s, visibility .3s, background .2s; }
 .away .up { opacity: 1; visibility: visible; transform: none; }
 .up:hover { background: #fff; }
 nav.top a { text-decoration: none; padding: 10px 0; }
 nav.top a:hover { text-decoration: underline; }
+nav.top .home:hover { text-decoration: none; color: var(--accent); }
 #start { min-height: 140vh; }
 #start .copy { width: min(50%, max(720px, 52 * var(--k))); }
 .hi { display: block; margin-bottom: .3em; font-size: .42em; font-weight: 560; letter-spacing: -.01em; line-height: 1.1; }
